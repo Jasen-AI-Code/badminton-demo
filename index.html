@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>羽动羽球馆 · 教学进度与运营协同系统</title>
+<style>
+:root{--g:#0f766e;--mint:#10b981;--dark:#15273a;--muted:#647489;--line:#e3e9ef;--pale:#ecf9f5;--red:#ef4444;--orange:#f59e0b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f5f7fa;color:var(--dark);font:14px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}
+button{border:1px solid transparent;background:transparent;padding:7px 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;transition:.16s}
+button:hover,.phrase:hover{background:var(--pale);color:var(--g)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #7cdbcc;outline-offset:2px}
+input,textarea,select{display:block;width:100%;border:1px solid #d9e1e9;border-radius:8px;background:white;padding:9px 12px;outline:none}
+select{appearance:none;padding-right:30px;text-overflow:ellipsis}
+.pick{position:relative}.pick svg{position:absolute;right:10px;top:calc(50% - 8px);pointer-events:none;color:var(--muted)}
+textarea{resize:vertical;min-height:60px}
+::placeholder{color:#919daf}input:focus,textarea:focus,select:focus{border-color:var(--mint);box-shadow:0 0 0 3px #10b98116}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:.5px;color:#103f3c}h2{font-size:18px}h3{font-size:16px}
+svg{vertical-align:middle;flex-shrink:0}.ico{width:18px;height:18px}
+.wrap{width:min(1344px,93%);margin:auto}
+.row,.between,.tools,.chips,.tabs,.brand,nav,.heading{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between}.row,.chips,.tabs{flex-wrap:wrap}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap{min-height:76px;gap:20px}
+.brand{gap:11px}.brand strong{display:block;font-size:19px;line-height:1.35;letter-spacing:1px}
+small,.muted,.label{color:var(--muted);font-size:13px}
+.brand small{font-size:11px;letter-spacing:.6px}
+.logo{width:43px;height:43px;display:grid;place-items:center;background:linear-gradient(135deg,#13ae89,#07635f);border-radius:13px}
+nav{gap:14px;align-self:stretch}nav button{position:relative;height:100%;border:0;border-radius:0;color:#4b5b6e;font-size:15px;font-weight:600;white-space:nowrap}
+nav button.on{color:var(--g)}nav button.on:after{content:"";position:absolute;bottom:0;left:7px;right:7px;border-radius:4px 4px 0 0;height:3px;background:var(--g)}
+.tools button,.outline{border-color:#dce4eb;background:white;font-size:13px;color:#455569}
+.tools button:hover,.outline:hover{border-color:#6cbfb0;color:var(--g)}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:22px 0;min-height:112px;border-radius:16px;background:linear-gradient(105deg,#e0f7ef,#eaf9f5 50%,#99e1ce);display:flex;flex-direction:column;justify-content:center;padding:20px 27px;gap:7px}
+.hero p{display:flex;align-items:center;gap:7px;color:#347069;font-size:13px;max-width:72%}.hero .date{font-size:12px;display:flex;align-items:center;gap:5px;color:#316d64;background:#ffffffa8;padding:4px 10px;border-radius:20px;margin-left:5px}
+.art{position:absolute;right:0;top:0;height:100%;z-index:-1}
+.grid,.pair,.kpis,.fields,.lib,.split,.grades{display:grid;gap:20px;align-items:start}
+.grid{grid-template-columns:44fr 56fr;gap:24px}
+.pair{grid-template-columns:1fr 1fr;align-items:stretch}
+.box,dialog{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 10px #23375205;padding:22px}
+.heading{font-weight:700;font-size:18px;gap:10px}
+.heading svg{color:var(--g);width:21px;height:21px}
+.heading small{font-weight:400}
+
+.fields{grid-template-columns:1.7fr 1fr;gap:14px}
+.fields,.field{margin-top:17px}
+label,.legend{display:block;font-weight:600;margin-bottom:7px;font-size:14px}
+label small,.legend small{font-weight:400;padding-left:5px;font-size:12px}
+.req:after{content:' *';color:var(--red)}
+.chips{gap:8px}
+.tabs{gap:6px}
+.chips button,.tabs button{font-size:13px;color:#526277}
+.chips button{border:1px solid #dce3eb;border-radius:22px;padding:6px 12px}
+.chips .on,.tabs .on,.primary{background:var(--g);color:white;border-color:var(--g)}
+.primary{font-weight:600;padding:10px 16px}.primary:hover,.tabs .on:hover,.chips .on:hover{background:#095f59;color:white}
+#groups{margin-bottom:11px;border-bottom:1px solid #edf0f4;gap:15px}
+#groups button{padding:4px 1px 8px;border-radius:0;font-weight:600;border:0;border-bottom:2px solid transparent}
+#groups .on{background:transparent;border-color:var(--g);color:var(--g)}
+#groups .related:before,.dot{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint)}
+#chosen{color:var(--g);font-size:12px}
+.grades{grid-template-columns:repeat(3,1fr);gap:9px}
+.grades button{font-size:13px;border-color:#dce3eb;gap:6px;padding:10px 2px;color:#415165}
+.grades .on{color:var(--tone);border-color:var(--tone);background:var(--tint);font-weight:600}
+.grades svg{color:var(--tone)}
+.c0{--tone:#db4545;--tint:#fef2f2}.c1{--tone:#b86a04;--tint:#fff6e5}.c2{--tone:#048467;--tint:#e5f8f0}.c3{--tone:#406ac6;--tint:#edf3ff}.c4{--tone:#7955b1;--tint:#f3efff}
+.phrase{background:#f3f6f9;color:#56667a;font-size:12px;padding:5px 9px}
+.link{padding:3px 0;color:var(--g);font-size:13px;font-weight:500}
+#entry .primary{width:100%;margin-top:20px;font-size:15px;min-height:48px}
+.level,.tag,.count,.symbol{border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:500;font-size:12px;color:var(--tone,#59697a);background:var(--tint,#f0f4f8);padding:3px 9px}
+.level{font-size:17px;font-weight:700;width:42px;height:42px;border-radius:12px;flex:none}
+.count{border-radius:20px;font-weight:600;padding:2px 8px;color:var(--g);background:#dff3ed}
+.detail{display:flex;gap:14px;margin-top:10px;color:#36485b;font-size:13px}
+.detail .label{flex:none;display:flex;align-items:center;gap:6px;align-self:flex-start}
+.detail svg,.tag svg,.link svg,.date svg,.tools svg{width:15px;height:15px}
+.detail .row{gap:6px}
+.advice,.danger,.note{display:flex;gap:9px;align-items:flex-start;margin-top:13px;background:#edf9f5;border-radius:9px;color:#236559;padding:12px 14px;font-size:13px}
+.advice b{color:var(--g);display:block;margin-bottom:3px}
+.advice svg,.danger svg{margin-top:2px}.danger{background:#fef2f2;color:#c33636;border:1px solid #fecaca}
+.note{color:#53677d;background:#f3f6fa}
+#toast{position:fixed;right:4%;top:14px;max-width:92%;background:#124f48;color:white;box-shadow:0 5px 25px #14395126;padding:13px 20px;border-radius:10px;z-index:9}
+dialog{width:min(590px,94%);max-height:88dvh;color:inherit;padding:24px}
+dialog::backdrop{background:#12243862;backdrop-filter:blur(3px)}
+dialog .timeline{border-left:2px solid #b6e3d7;padding:0 0 18px 17px;margin-left:6px;position:relative}
+.timeline:before{content:'';position:absolute;left:-6px;top:6px;background:var(--g);width:10px;height:10px;border-radius:50%}
+.timeline p,.lib p{margin-top:7px}
+.section{margin-top:18px}.sub{margin-bottom:18px}
+.sub button{font-size:14px;padding:9px 15px}
+.kpis{grid-template-columns:repeat(4,1fr);align-items:stretch}
+.metric{font-size:34px;font-weight:700;line-height:1.4;margin-top:5px;color:var(--tone)}
+.metric small{font-weight:400;margin-left:7px}
+.symbol{padding:9px;border-radius:10px}
+.bar{height:10px;border-radius:10px;background:#ecf1f5;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#10b981);border-radius:inherit}
+.coachbar{display:grid;grid-template-columns:53px 1fr 45px 52px;align-items:center;gap:11px;margin-top:21px;text-align:right}
+.donut{display:flex;gap:8%;justify-content:center;align-items:center;margin-top:15px}
+.donut>div:first-child{position:relative;width:40%;max-width:180px}
+.donut strong{position:absolute;inset:0;display:grid;align-content:center;text-align:center;font-size:28px}
+.donut .between{margin:15px 0;gap:16px}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:none;padding-bottom:0}
+.item p{margin-top:6px}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.split{grid-template-columns:1fr 1.6fr;max-width:1050px;margin:auto}
+.poster{border-radius:18px;overflow:hidden;background:white;box-shadow:0 10px 30px #1a545017}
+.poster>div{padding:26px}
+.poster .cover{background:linear-gradient(120deg,#074b47,#0c8a76);color:white;position:relative;isolation:isolate}
+.cover h2{font-size:24px;margin:12px 0 20px}.cover .art{opacity:.23;max-width:70%;height:auto}
+.cover .bar{background:#ffffff42;margin-top:8px}.cover i{background:#aff3ba}
+.lib{grid-template-columns:repeat(3,1fr);align-items:stretch;gap:16px}
+.lib .box{display:flex;flex-direction:column;gap:8px}.lib .note{margin-top:auto;display:block;background:var(--pale);color:#266459}
+.lib h3{font-size:18px}.lib p{color:#506277;margin:0 0 5px}
+#newForm .fields{grid-template-columns:1fr 1fr}
+footer{text-align:center;color:#77869a;padding:24px 0;font-size:12px}
+@media(max-width:1170px){
+.wrap{width:95%}nav{gap:2px}nav button{padding:7px 9px;font-size:14px}
+.grid{grid-template-columns:45fr 55fr;gap:15px}.box{padding:17px}
+.grades button{font-size:12px;gap:3px}
+.tools button{padding:7px 8px}.art{right:-6%}.kpis,.pair{gap:12px}
+}
+@media(max-width:1000px){
+header .wrap{flex-wrap:wrap;padding-top:13px;gap:6px}nav{order:3;width:100%;justify-content:space-around;height:49px}
+.grid{grid-template-columns:1fr 1fr}
+.grades button{flex-direction:column}
+.hero p{max-width:68%}.art{right:-12%}.lib{grid-template-columns:1fr 1fr}
+.kpis{grid-template-columns:repeat(2,1fr)}.pair{grid-template-columns:1fr}
+.level{width:35px;height:35px}
+.fields{grid-template-columns:1.6fr 1fr}.split{grid-template-columns:1fr 1.4fr}
+}
+@media(max-width:790px){
+.wrap{width:calc(100% - 28px)}.grid,.split,.lib{grid-template-columns:1fr}
+.hero{padding:16px;margin:14px 0}.hero p{max-width:76%;font-size:12px}.art{right:-110px;height:92px;top:auto;bottom:0}
+.hero h1{font-size:22px}.hero .date{margin-left:0;padding:3px 7px}
+.grades button{flex-direction:row}
+.box{padding:16px}
+.sub button{flex:1;font-size:13px;padding:7px 6px;align-self:stretch}
+.sub .ico{display:none}.between{gap:6px}.poster>div{padding:18px}
+}
+@media(max-width:580px){
+nav button{flex-direction:column;gap:3px;font-size:12px;padding:6px 0;flex:1}nav{height:60px}
+.brand{gap:7px}.brand strong{font-size:16px}.brand small{font-size:10px;letter-spacing:0}.logo{width:36px;height:36px}
+.tools{gap:5px}.tools button{font-size:0;gap:0;padding:8px}.tools svg{width:17px;height:17px}
+.hero{min-height:120px}.hero .date{font-size:11px}.art{height:85px;right:-117px}.hero p{max-width:70%;align-items:flex-start}
+.grades{gap:5px}.grades button{flex-direction:column;font-size:12px;padding:7px 0}
+.chips button{padding:6px 10px}.fields{gap:8px;grid-template-columns:minmax(0,1fr) 103px}
+select{padding-left:8px}.heading{font-size:16px;gap:6px}.heading small{font-size:12px}
+
+.detail{gap:9px}.detail .label svg{display:none}
+
+.donut{gap:4%}.donut .between{gap:9px}
+.kpis{gap:8px}.kpis .box{padding:12px}.metric{font-size:29px}.symbol{padding:5px}
+.kpis .muted{font-size:12px}.item .between,.section.between{flex-wrap:wrap}
+#entry .primary{padding:10px 2px;font-size:14px;gap:3px}.sub{gap:3px}
+}
+@media(max-width:580px){
+.hero .art{clip-path:inset(0 0 0 54%);right:-76px;height:90px}
+.hero p{max-width:calc(100% - 66px)}
+.hero .row{max-width:calc(100% - 50px)}
+}
+@media(max-width:390px){.hero .date{display:none}.grades button{font-size:11px}.fields{grid-template-columns:1fr}.kpis .symbol{display:none}}
+.level{padding:0;white-space:nowrap}
+.identity{display:flex;align-items:center;color:#195953;margin:0 0 0 12px}
+.identity select{padding:6px 30px 6px 11px;border-color:#aedcd0;color:var(--g)}
+.workspace{display:grid;grid-template-columns:minmax(280px,27%) 1fr;align-items:start;gap:22px}
+.workspace aside{position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto}
+.queue,#entry{display:grid;gap:14px}.queue{gap:10px;margin:10px 0 22px}
+.lesson{display:grid;text-align:left;justify-content:stretch;gap:7px;background:white;border:1px solid var(--line);border-radius:12px;padding:15px 17px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lesson strong{font-size:15px;color:var(--dark)}
+.lesson[aria-pressed=true]{border-color:#32a88e;box-shadow:inset 4px 0 var(--g);background:#f4fffb;color:var(--g)}
+.lesson[aria-pressed=true] .tag{background:#d6f4e9}
+.finished{padding:11px 16px;gap:3px}
+.wrapline{flex-wrap:wrap}.note b,.cancel{flex:none}
+.member{display:grid;grid-template-columns:minmax(150px,1fr) auto 1.7fr;gap:15px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.member:last-child{border:0;padding-bottom:0}.member input{padding:7px 10px}.member input:disabled{background:#f4f6f8;color:#8997a8}
+.attendance{display:flex;background:#f3f5f8;border-radius:9px;padding:3px}
+.attendance button{color:#637385;font-size:13px;padding:5px 12px;border-radius:7px}
+.attendance [aria-pressed=true]{color:white;background:var(--g)}
+.attendance button:last-child[aria-pressed=true]{background:#64748b}
+.plan{margin-top:10px}.plan .tag{font-size:14px;border-radius:18px;padding:6px 14px}
+#dispatch .primary{width:100%}#dispatch .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#filters{background:#f3f6f9;border-radius:9px;gap:3px;padding:3px}
+#filters button{padding:5px 10px}
+#tasks .item .between:last-child{margin-top:7px}
+.scroll{overflow:auto;padding:0}table{border-collapse:collapse;width:100%;min-width:980px;text-align:left;font-size:13px}
+th,td{padding:15px 12px;border-bottom:1px solid var(--line)}th{background:#eff8f5;white-space:nowrap}td:nth-child(2){max-width:200px}
+@media(max-width:1000px){
+.workspace{gap:12px;grid-template-columns:245px 1fr}
+.member{grid-template-columns:1fr auto;gap:6px}.member input{grid-column:1/-1}
+.identity{margin:0}.hero .date{display:none}
+}
+@media(max-width:790px){
+.workspace{grid-template-columns:1fr}.workspace aside{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;position:static;max-height:none}
+.queue{display:flex;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity;grid-column:1/-1;margin:0 0 2px}
+.lesson{flex:0 0 min(83%,300px);scroll-snap-align:start;padding:10px 12px;gap:4px}.lesson strong{font-size:14px}
+.workspace aside h3:nth-of-type(2){font-size:13px;color:var(--muted)}
+.workspace aside:has(.queue small) h3:nth-of-type(2){grid-area:1/2}
+.queue:last-child:has(small){display:none}
+.finished{flex-basis:225px;overflow:auto}
+#entry{gap:11px}.sub{display:grid;grid-template-columns:1fr 1fr}
+.workspace .heading,.workspace h2{font-size:16px}
+}
+@media(max-width:580px){
+.hero:has(.identity) h1,.hero:has(.identity) .art{display:none}
+.hero:has(.identity) .row,.hero:has(.identity) p{max-width:none}
+.hero:has(.identity){min-height:0;padding:12px 14px}
+#entry .box{padding:14px}.member small{font-size:12px}
+.plan .tag{font-size:12px}.sub button{font-size:12px}
+}
+
+</style></head>
+<body>
+<header><div class="wrap between">
+<div class="brand"><div class="logo"><svg width="35" height="35" viewBox="0 0 40 40"><g transform="rotate(43 20 20)" fill="white"><path d="M5 6 Q10 1 14 5L17 24H13ZM16 5Q20 1 24 5L21 24H19ZM26 5Q30 1 35 6L27 24H23Z"/><path d="M13 26H27A7 8 0 0 1 13 26" fill="#c8ffbb"/></g></svg></div><div><strong>羽动羽球馆</strong><small>教学进度与运营协同系统</small></div></div>
+<nav aria-label="切换视角"></nav><div class="tools"></div></div></header>
+<main class="wrap"></main>
+<footer>羽动羽球馆　·　离线演示版　·　<span id="storage">数据仅保存在本机浏览器</span></footer>
+<dialog aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const levels = {"S1":"少儿启蒙","S2":"少儿基础","S3":"少儿进阶","A1":"成人基础","A2":"成人进阶"};
+const syllabus = `S1-01|球感与协调性|正反手颠球、抛球拍面接球、敏捷梯/小折返游戏|正手连续颠球 15~20 个不掉
+S1-02|正反手握拍|正手菜刀式握拍（虎口对斜棱）、反手拇指顶宽面、放松握拍|听口令 2 秒内切对握拍不抓死
+S1-03|准备姿势与架拍|侧身、双脚略宽于肩、非持拍手举起指球、抬肘立拍|架拍不掉肘、拍头朝上不垂拍
+S1-04|原地高远挥拍|蹬转—倒拍—抬肘内旋鞭打—收拍至左腹|空挥动作连贯，不甩大臂不拍苍蝇
+S1-05|定点抛球击打|高点找甜区、体会挥拍发力时机|喂球 10 个能清脆打中 7 个以上
+S1-06|正手发球入门|左手放球与挥拍节奏配合|能稳定把球发过前发球线并有弧度
+S1-07|基础移动启蒙|并步左右移动、跨步上前、击球后回中心意识|听口令完成移动并主动回位
+S2-01|发球规范|正手发高远球、反手发网前小球（含发球违例规则）|正手发球过半场后区，反手贴网不冒高
+S2-02|移动高远球|并步/交叉步后退 + 侧身击球 + 蹬转回动|能退到后场把球稳定打过对方中后场
+S2-03|正反手网前挑球|右脚弓箭步上网（脚尖外展护膝）+ 手腕/拇指发力挑高|挑球到位且膝盖不内扣前冲
+S2-04|正反手放网搓球|高点击球、手指卸力贴网过|球贴网过，减少下网与送半场高球
+S2-05|平抽挡入门|身前举拍、小臂与手指快速闪动发力|能连续平抽 6~8 拍不盲目抡大臂
+S2-06|头顶球与反手过渡|头顶侧身击球、反手被动回挡过网|养成优先绕头顶意识，反手不瞎挥
+S2-07|启动步与六点步法|分腿启动步 + 简化米字步回中心|击球前有启动停顿，跑动不顺拐
+S2-08|半场对拉与规则|半场高远球对拉 + 单打发球站位/界线/计分|半场稳拉 10 拍以上，能打 11 分局
+S3-01|吊球与劈吊|与高远球同架拍、切击拍面控制落点与过网高度|动作具隐蔽性，落点在发球线附近
+S3-02|杀球与起跳杀|定点重杀/点杀、双脚起跳滞空压腕、杀完顺势上网|有明显下压线路，落地不失衡
+S3-03|网前勾对角与推球|二次发力推压后场、正反手勾对角|能用网前球调动对手重心
+S3-04|接杀防守体系|降重心提前架拍、接杀挑底线、挡网、抽直线反击|面对中等球速杀球能顶回后场或贴网挡住
+S3-05|被动反手高远/过渡|转身背网步法、抬肘鞭打抽底线或切网前过渡|后场反手被动球能摆脱不送半场机会球
+S3-06|全场多球连贯|固定套路（高-吊-搓-挑、杀上网封网、拉吊突击）|15~20 球多球连贯步法不乱
+S3-07|单/双打实战战术|发接发前三拍抢攻、双打轮转基础、赛后复盘|能独立打满 21 分制比赛并复盘关键失分点
+A1-01|握拍与手指发力|改掉苍蝇拍，体会松握→击球瞬间抓紧的闪动发力|握拍正确，小臂手腕放松能发出鞭打声
+A1-02|正手高远球发力链|侧身—蹬转—顶肘—内旋鞭打，打远不靠蛮力|定点多球稳定打到对方中后场
+A1-03|双打发接发入门|反手发贴网小球、偷发后场、接发举拍抢高点|发球不违例且贴网，接发能主动抢点
+A1-04|护膝基础步法|启动步、上网脚跟先落+脚尖外展、侧身并步后退|上网不顶膝盖，后退有侧身意识
+A1-05|网前基础控球|正反手挑后场、贴网放网、接杀轻挡|网前挑球过顶，放网贴网不出界
+A1-06|中前半场平抽挡|架拍在胸前、用小臂和手腕快挡快抽|能连续对抽 8 拍以上节奏不乱
+A1-07|杀球入门与防守站位|定点找准击球点下压、防守降重心分边站位|杀球不打框且下压有线路
+A1-08|双打基础站位原则|进攻前后站、防守左右站、发球后补位、中路归属|实战中不频繁撞拍或漏中路
+A2-01|后场动作一致性|高远、劈吊、点杀同架拍起手，真假结合|同一架拍可稳定出高远与吊球两种线路
+A2-02|杀上网与前场封网|后场重杀/点杀节奏控制，前场举拍抓扑与封直线|杀球后有连贯封网意识，前场敢抓扑
+A2-03|发接发前三拍抢攻|接发推腰/推底线、放网逼起球、抽压对手结合部|前三拍主动率明显提升
+A2-04|双打攻防轮转|起球退防守、下压转进攻的顺/逆时针补位|能随球路完成攻防站位切换
+A2-05|高强度抽压与接杀变线|接杀挡斜线网前、抽压追身、顶后场反客为主|防守不再只会盲目起高球
+A2-06|被动球摆脱|反手过渡网前、头顶被动抽直线、底线挡网|危机球能安全过渡争取回位时间
+A2-07|实战情景演练|二打一攻防、半场限制球路对抗、11 分局复盘|能在球局中执行既定战术套路`;
+
+// 名称、课型、级别、人数、上限、总购、历史已消、联系、目标、提醒、学员名单
+const profiles = `周六上午少儿启蒙1班（1v5）|少儿班|S1|4|5|16|3|班长群·乐乐妈 138****2104|建立球感与正手握拍框架，准备升 S2|无（注意：小宇左手持拍、轩轩怕球需先用慢速球）|乐乐、小宇（左手持拍）、轩轩（怕球需慢球）、豆豆
+周日下午少儿基础2班（1v6）|少儿班|S2|5|6|20|16|班群·朵朵爸 139****8831|打通移动高远球与启动步，下月冲刺 S3|无（浩浩体能好但步法爱顺拐；朵朵家长极关注动作规范）|朵朵（家长重规范）、浩浩（步法爱顺拐）、琪琪、明明、糖糖
+周三晚成人基础班（1v4）|成人班|A1|4|4|12|7|领队·陈女士 186****4512|改掉苍蝇拍发力，掌握双打发接发与护膝步法|学员老周有轻微网球肘，禁大重量连续重杀|陈女士、老周（轻微网球肘禁重杀）、小林、阿凯
+私教·林女士（1v1 成人纠错）|1v1私教|A1|1|1|10|6|林女士 137****6620|改掉高远球引拍掉肘，备战下月公司女双比赛|⚠️ 右膝半月板旧伤：严禁起跳杀球与大跨步急停|林女士（右膝半月板旧伤）
+私教·张同学（1v1 少儿备考）|1v1私教|S3|1|1|15|3|张妈妈 150****3319|中考体育+区级青少年赛（截止日：明年5月），攻克后场反手过渡与多球连贯|无（吃鼓励型，连失误易急躁，需及时正向反馈）|张同学（吃鼓励型）
+私教·赵先生&刘先生（1v2 成人进阶）|1v2私教|A2|2|2|10|2|赵先生 135****9077|提升双打前三拍抢攻、攻防轮转与接杀变线|刘先生右肩偶尔酸胀，热身需加弹力带肩袖激活|赵先生、刘先生（右肩偶发酸胀）`;
+
+// 日期、档案下标、教练、课时、模块编号、掌握度、关注、建议、简评、出勤情况、逐人记录
+const logs = `2026-12-08|4|张教练|1|S3-06|基本成型需巩固|第十球后回位偏慢|先做两组短连贯，再单练反手后场。|前十球跑动节奏很好，下一步练连续回位。|全勤 1/1|
+2026-12-09|2|陈教练|1|A1-01|可推进下阶段|老周握拍偏紧|用轻吊找放松感，接着练双打发球。|大家已经能在触球瞬间收紧手指了。|全勤 4/4|
+2026-12-11|3|李教练|1|A1-01|可推进下阶段|林女士握拍恢复放松|原地定点喂球，观察引拍肘位。|握拍轻松了，击球声音也更清脆了。|全勤 1/1|
+2026-12-12|0|王教练|1|S1-01|基本成型需巩固|轩轩见球会躲|用慢速球做抛接游戏，再分组颠球。|大家能主动迎球了，下次挑战连续颠球。|全勤 4/4|
+2026-12-13|1|李教练|1|S2-01|可推进下阶段|朵朵放球高度稳定|从发球转到后退并步，留意侧身。|正手落点更深，反手小球能贴网过去了。|全勤 5/5|
+2026-12-14|5|陈教练|1|A2-03|基本成型需巩固|刘先生接发拍头低|接发前举拍，推腰后跟进封直线。|接发抢点更早，第三拍有了主动进攻机会。|全勤 2/2|
+2026-12-16|2|王教练|1|A1-03 A1-04|基本成型需巩固|老周避免连续重杀|先练反手小球，再做上网步法，提醒脚跟先落。|发球弧线压低了，上网时再留意落脚方向。|全勤 4/4|
+2026-12-17|4|李教练|1|S3-05|未掌握需复练|反手击球点落到身后|拆开转身和抬肘，用慢球找身前击球点。|转身更快了，接下来会放慢节奏练反手触球。|全勤 1/1|
+2026-12-19|0|张教练|1|S1-01 S1-02|可推进下阶段|小宇需要镜像示范|复习正反手切换，再加侧身架拍。|颠球和换握都更稳了，可以开始学架拍了。|到课 3/4（请假：豆豆）|
+2026-12-20|1|王教练|1|S2-02 S2-07|基本成型需巩固|浩浩后退容易顺拐|先做六点步法，再接后场高远球，提醒浩浩先启动。|移动中能把球打到后场了，接下来练击球后回位。|全勤 5/5|
+2026-12-22|3|张教练|1|A1-02|基本成型需巩固|连续挥拍后肘位变低|坚持原地定点，先做十次慢挥拍，再轻打高远球。|抬肘后出球轻松多了，下一步保持每次引拍的高度。|全勤 1/1|
+2026-12-24|5|陈教练|1|A2-04 A2-05|可推进下阶段|赵先生主动补中路|复习起球退防，加入接杀挡斜线后的补位。|两人攻防换位更默契了，下一步练接杀变线。|全勤 2/2|
+2026-12-25|4|王教练|1|S3-05|未掌握需复练|连丢两球后急于发力|每组只喂五球，先夸转身，再纠正抬肘时机。|转身脚步已经跟上了，我们会分组练习反手过渡。|全勤 1/1|
+2026-12-26|0|王教练|1|S1-03|基本成型需巩固|小宇左手架拍，轩轩仍怕快球|先复习握拍切换，再做两组侧身架拍，注意别掉肘。|大家已经能侧身架拍了，接下来要让拍头稳稳朝上。|全勤 4/4|`;
+const schedules = `SCH-01|2026-12-27 10:00-11:30|0|王教练|S1-03 S1-04|豆豆本周可能请假，现场确认出勤|待上课
+SCH-02|2026-12-27 14:00-15:00|3|王教练|A1-02|剩余2节，下课后运营跟进续费|待上课
+SCH-03|2026-12-27 15:30-16:30|4|李教练|S3-05|连续两节未掌握，已沟通放慢节奏|待上课
+SCH-04|2026-12-28 14:00-15:30|1|张教练|S2-02 S2-07|朵朵妈妈关注启动步细节|待上课
+SCH-05|2026-12-30 19:30-21:00|2|陈教练|A1-05|4人满班，注意老周击球强度|待上课
+SCH-06|2026-12-31 20:00-21:00|5|陈教练|A2-05|热身前提醒肩袖激活|待上课`;
+const $=s=>document.querySelector(s);
+const icons={
+ racket:'M11 14 3 22m3-5 2 2m-1-1 2-8m-2 8 8-2 M11 5C18-2 27 6 19 14S3 13 11 5Z M11 6l7 7m-4-9 6 6m-11 0 5 5m4-12-9 9m12-5-8 8',
+ file:'M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 5h6',
+ chart:'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15',
+ export:'M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5',
+ reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
+ shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8.5 12l2.5 2.5 5-5',
+ date:'M3 6h18v15H3zM7 3v5m10-5v5M3 11h18M8 16h1m5 0h1',
+ time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+ next:'m9 5 7 7-7 7',down:'m6 9 6 6 6-6',close:'M6 6l12 12M18 6 6 18',
+ users:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a4 4 0 0 1 0 7m2 4q4 1 4 6',
+ target:'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 8-8m-3 3V4l3-2v3h3l-3 2z',
+ msg:'M5 3h14q3 0 3 3v9q0 3-3 3H9l-6 4V6q0-3 2-3ZM8 9h9m-9 4h6',
+ warn:'M11 4q1-2 2 0l9 16H2ZM12 10v4m0 3v.3',
+ ok:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0m-13 0 3 3 5-6',
+ half:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v10a5 5 0 0 0 0-10',
+ send:'M3 10 21 3l-7 18-3-8zM11 13 21 3',
+ star:'M9 4q0 8-7 8 7 0 7 8 0-8 7-8-7 0-7-8ZM19 2v6m-3-3h6m-3 11v6m-3-3h6',
+ plus:'M12 4v16M4 12h16',copy:'M9 9h12v12H9zM15 6V3H3v12h3',
+};
+const icon=k=>`<svg class="ico" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+const artwork=`<svg class="art" viewBox="0 0 480 132" aria-hidden="true">
+<defs>
+<pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" stroke="#388d81" stroke-width="1.4" fill="none"/></pattern>
+<linearGradient id="rim" x2="1" y2=".8"><stop stop-color="#0b554e"/><stop offset=".42" stop-color="#179683"/><stop offset=".5" stop-color="#d4fe86"/><stop offset=".66" stop-color="#beef68"/><stop offset=".7" stop-color="#0e7369"/></linearGradient>
+<linearGradient id="feather" x2="1" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#93cfc6"/></linearGradient>
+</defs>
+<path d="M0 132Q210 128 340 0H480V132" fill="#7bd3ba" opacity=".32"/>
+<path d="M80 132Q242 122 480 9V132" fill="#45bf9e" opacity=".54"/>
+<path d="M217 132 480 54v78" fill="#13a48a" opacity=".6"/>
+<path d="M231 132 480 54M298 132l182-61M376 87l88 45m-121-34 62 34" fill="none" stroke="white" opacity=".65" stroke-width="2"/>
+<g transform="translate(335 50) rotate(40)">
+<path d="M-25 40Q0 59 0 82Q0 59 25 40M0 77V195" stroke="#084f4e" stroke-width="7" fill="none"/>
+<path d="M0 91v54" stroke="#bff376" stroke-width="4"/><ellipse rx="42" ry="56" fill="#e5ffec" fill-opacity=".44" stroke="#074e49" stroke-width="8"/>
+<ellipse rx="43" ry="57" fill="url(#mesh)" stroke="url(#rim)" stroke-width="5"/>
+</g>
+<g fill="none" stroke="white" stroke-width="2" opacity=".8"><path d="M52 110Q125 102 171 70M118 117Q156 105 181 82M104 86l46-19"/></g>
+<g transform="translate(197 72) rotate(58)">
+<path d="M-13 7-37-54Q-31-64-19-61Q-9-68 0-63Q10-68 19-61Q31-64 37-54L13 7Z" fill="url(#feather)" stroke="#fff" stroke-width="2"/>
+<path d="M-11 5-19-61M0 5V-63M11 5 19-61" stroke="#83bfb4" stroke-width="2"/>
+<path d="M-33-42Q0-51 33-42M-28-33Q0-41 28-33" fill="none" stroke="white" stroke-width="3"/>
+<path d="M-15 5H15A15 16 0 0 1-15 5" fill="url(#feather)"/><rect x="-15" y="0" width="30" height="8" rx="2" fill="#095f57"/>
+</g>
+<path d="M137 23h14m-7-7v14m266 20h13m-6-6v13" stroke="white" stroke-width="3"/><circle cx="251" cy="87" r="4" fill="#edffa5"/></svg>`;
+const rows=s=>s.split('\n').map(line=>line.split('|'));
+const modules=Object.fromEntries(rows(syllabus).map(([id,title,lesson,test])=>[id,{id,title,lesson,test}]));
+const levelKeys=Object.keys(levels), forLevel=l=>Object.values(modules).filter(m=>m.id.startsWith(l));
+const grades=['未掌握需复练','基本成型需巩固','可推进下阶段'], coaches=['王教练','李教练','张教练','陈教练'];
+const categories=['少儿班','成人班','私教'],types=['少儿班','成人班','1v1私教','1v2私教'];
+const category=p=>p.type.includes('私教')?'私教':p.type;
+function parseMembers(text){
+ return text.split(/[,，、]/).map(x=>x.trim()).filter(Boolean).map(x=>{
+  const [,name,tag='']=x.match(/^(.*?)(?:（(.*)）)?$/);
+  return {name:name.trim(),tag};
+ });
+}
+const roster=p=>p.members.map(m=>m.name+(m.tag?'（'+m.tag+'）':'')).join('、');
+function seed(){
+ const people=rows(profiles).map(([name,type,level,size,cap,total,base,contact,goal,care,names])=>({name,type,level,size:+size,cap:+cap,total:+total,base:+base,contact,goal,care,members:parseMembers(names)}));
+ const records=rows(logs).map(([date,id,coach,hours,list,grade,note,next,comment,attendance,studentNotes])=>({date,id:+id,coach,hours:+hours,list:list.split(' '),grade,note,next,comment,attendance,studentNotes}));
+ const tasks=rows(schedules).map(([code,time,id,coach,planned,memo,status])=>({code,time,id:+id,coach,planned:planned.split(' '),memo,status}));
+ return {people,records,schedules:tasks,serial:tasks.length};
+}
+const key='yudong.demo.v2',today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+let db=seed(), persistent=true, snapshot=null;
+try{
+ snapshot=localStorage.getItem(key);
+ if(snapshot)db=JSON.parse(snapshot);
+}catch{persistent=false;$('#storage').textContent='无法使用本机存储，刷新后本次修改会丢失'}
+const past=id=>db.records.filter(r=>r.id===id).reverse();
+const sum=arr=>arr.reduce((s,r)=>s+r.hours,0);
+const used=id=>db.people[id].base+sum(past(id));
+const left=id=>db.people[id].total-used(id);
+const ids=()=>db.people.map((_,i)=>i);
+const urgent=()=>ids().filter(i=>left(i)<=3).sort((a,b)=>left(a)-left(b));
+function streak(i){let n=0;for(const r of past(i)){if(r.grade!==grades[0])break;n++}return n}
+const titles=r=>r?r.list.map(id=>modules[id].title).join('、'):'尚未上课';
+// 运营自由文本也可能误填联系方式或价格。
+const privateText=s=>String(s)
+ .replace(/(?:\+?86[ -]?)?1[3-9]\d(?:[ -]?[\d*]){8}|\*{4,}/g,'[已隐藏]')
+ .replace(/(?:[¥￥$]|人民币)\s*[\d,.]+|[\d,.]+\s*(?:元|块|RMB)|(?:学费|课费|单价|金额|续费金额)\s*[:：为]?\s*[\d,.]+/gi,'[已隐藏]');
+const esc=s=>(role===0?privateText(s):String(s)).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`;
+const status=r=>r?tag(r.grade,'c'+grades.indexOf(r.grade)):'';
+const badge=p=>`<span class="level ${p.level.startsWith('A')?'c4':p.level==='S1'?'c2':'c3'}">${p.level}</span>`;
+const heading=(k,title)=>`<div class="heading">${icon(k)}${title}</div>`;
+const empty=s=>`<div class="empty">${s}</div>`;
+function pick(id,options,selected,action=''){
+ return `<div class="pick"><select id="${id}" name="${id}" ${action?'onchange="'+action+'"':''}>${options.map((x,i)=>`<option value="${i}" ${i===selected?'selected':''}>${esc(x)}</option>`).join('')}</select>${icon('down')}</div>`
+}
+const choose=(id,i,action)=>pick(id,db.people.map(p=>p.name),i,action);
+const tabs=(items,current,fn)=>items.map((s,i)=>`<button type="button" class="${i===current?'on':''}" aria-pressed="${i===current}" onclick="${fn}(${i})">${s}</button>`).join('');
+let timer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,3600)}
+function commit(change){
+ const draft=JSON.parse(JSON.stringify(db));change(draft);
+ if(persistent){
+  try{
+   if(localStorage.getItem(key)!==snapshot){toast('数据已在其他窗口更新，请刷新页面后重试');return false}
+   const next=JSON.stringify(draft);localStorage.setItem(key,next);snapshot=next;
+  }catch{toast('本机保存失败，请检查浏览器存储空间');return false}
+ }
+ db=draft;return true;
+}
+const modal=$('dialog');
+function show(title,body){
+ modal.innerHTML=`<div class="between"><h2 id="dialogTitle">${esc(title)}</h2><button aria-label="关闭" onclick="modal.close()">${icon('close')}</button></div>${body}`;
+ modal.showModal();modal.scrollTop=0;
+}
+let role=0,taskFilter=0,sub=0,lib=0,feedback=0,selected=0,coach=0,group=0,grade=1,chosen=[];
+const roles=['兼职教练端','运营端','老板看板','教学大纲库'];
+let active='',roll=[];
+const drafts=new Map();
+const pending=()=>db.schedules.filter(t=>t.status==='待上课').sort((a,b)=>a.time.localeCompare(b.time));
+const mine=()=>pending().filter(t=>t.coach===coaches[coach]);
+const currentTask=()=>mine().find(t=>t.code===active);
+function switchRole(i){
+ if(role===0)keepDraft();
+ if(modal.open)modal.close();
+ modal.innerHTML='';$('#toast').hidden=true;
+ role=i;render();window.scrollTo(0,0);
+}
+function render(){
+ $('nav').innerHTML=tabs(roles.map((s,i)=>icon(['racket','file','chart','book'][i])+s),role,'switchRole');
+ $('.tools').innerHTML=`<button aria-label="导出CSV" title="导出CSV" onclick="downloadCSV()">${icon('export')}导出CSV</button><button aria-label="重置演示数据" title="重置演示数据" onclick="resetDemo()">${icon('reset')}重置演示数据</button>`;
+ const desc=['仅显示运营分配给您的课程，其他班级与客户联系方式已隔离隐藏','安排课程与授课教练，提前选好本节训练模块。','当前待上排课 '+pending().length+' 节　·　本月消课按北京时间统计。','5 个级别 · 37 个教学模块 · 4 个私教高频卡点'];
+ const date=new Date(today()+'T12:00:00+08:00').toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai',month:'long',day:'numeric',weekday:'long'});
+ $('main').innerHTML=`<div class="hero">${artwork}<div class="row"><h1>${['教练工作台','运营工作台','老板看板','教学大纲库'][role]}</h1>${role===0?`<label class="identity">当前登录教练：${pick('teacher',coaches,coach,'login(+this.value)')}</label>`:''}<span class="date">${icon('date')}${date}</span></div><p>${role===0?icon('shield'):''}${desc[role]}</p></div><section id="view"></section>`;
+ [coachView,operations,dashboard,library][role]();
+}
+function resetDemo(){
+ show('重置演示数据',`<p class="section">本机新增档案、排课、交接和模拟续费将被清除，恢复最初的 6 个档案、6 条待上排课和 14 条流水。</p><div class="row section"><button class="primary" onclick="restore()">确认重置</button><button class="outline" onclick="modal.close()">取消</button></div>`);
+}
+function restore(){
+ modal.close();
+ if(!commit(d=>Object.assign(d,seed())))return;
+ role=taskFilter=sub=lib=feedback=selected=coach=group=0;grade=1;chosen=[];active='';drafts.clear();
+ render();window.scrollTo(0,0);toast('已恢复演示数据');
+}
+const phrases=['复习上节动作','增加多球练习','放慢节奏纠错'];
+const suggestions=['先复习上节动作，稳定后再增加难度。','分组做多球练习，观察动作能否保持连贯。','放慢节奏，每组只纠正一个动作。'];
+const completed=()=>db.records.filter(r=>r.code&&r.coach===coaches[coach]).reverse();
+function keepDraft(){
+ const t=currentTask();
+ if(!t||!$('#entry'))return;
+ drafts.set(active,{task:JSON.stringify(t),roll,chosen,grade,next:$('#next').value,comment:$('#comment').value,auto:$('#comment').dataset.auto});
+}
+function login(i){
+ keepDraft();coach=i;active='';modal.innerHTML='';render();
+}
+function openTask(code){
+ if(!mine().some(t=>t.code===code))return;
+ keepDraft();active=code;coachView();
+}
+function risk(p){return p.care && !/^无(?:（|$)/.test(p.care)}
+function warning(p){return `<div class="danger">${icon('warn')}${esc(p.care.replace(/^⚠️\s*/,''))}</div>`}
+const pills=list=>list.map(id=>tag(id+' '+modules[id].title,'c2')).join('');
+function taskCard(t){
+ const p=db.people[t.id];
+ return `<button class="lesson" aria-pressed="${t.code===active}" onclick="openTask('${t.code}')">
+ <span class="between">${t.time}${tag(p.level,'c2')}</span><strong>${esc(p.name)}</strong>
+ <span class="row">${t.planned.map(x=>tag(x,'c2')).join('')}</span></button>`;
+}
+function coachView(){
+ const tasks=mine(),done=completed(),t=currentTask()||tasks[0];
+ active=t?.code||'';
+ $('#view').innerHTML=`<div class="workspace"><aside>
+ <h3>待上课（${tasks.length}）</h3><div class="queue">${tasks.map(taskCard).join('')}</div>
+ <h3>已完成（${done.length}）</h3><div class="queue">${done.map(r=>`<button class="lesson finished" onclick="review('${r.code}')"><span>${r.date} · ${r.code}　查看回顾 ›</span><strong>${esc(db.people[r.id].name)}</strong></button>`).join('')||'<small>暂无已提交的派单</small>'}</div></aside>
+ <div id="focus">${t?'':empty('您的待上课程已全部交接完成，等待运营新排课')}</div></div>`;
+ if(!t){chosen=[];roll=[];return}
+ const card=$('.queue .lesson[aria-pressed="true"]');
+ if(card?.parentElement)card.parentElement.scrollLeft=card.offsetLeft-card.parentElement.offsetLeft;
+ selected=t.id;
+ const p=db.people[selected],history=past(selected),r=history[0],d=drafts.get(active);
+ group=levelKeys.indexOf(p.level);chosen=d?.chosen||[...t.planned];grade=d?.grade??1;
+ roll=d?.roll||p.members.map(m=>({name:m.name,present:true,note:''}));
+ $('#focus').innerHTML=`<form id="entry">
+ <section class="box"><div class="between wrapline"><div class="row">${badge(p)}<div><h2>${esc(p.name)}</h2><small>${levels[p.level]}　·　${t.time}</small></div></div>
+ <button class="outline" type="button" onclick="showHistory(${selected})">${icon('time')}查看本班历史记录（共 ${history.length} 节）</button></div>
+ ${risk(p)?warning(p):''}
+ <div class="detail"><span class="label">本班目标</span>${esc(p.goal)}</div>
+ ${!risk(p)&&p.care!=='无'?`<div class="detail"><span class="label">学员提醒</span>${esc(p.care.replace(/^无（(?:注意：)?|）$/g,''))}</div>`:''}
+ ${t.memo?`<div class="note"><b>运营备注</b>${esc(t.memo)}</div>`:''}
+ ${r?`<div class="detail"><span class="label">上节课</span><div class="row">${r.date} · ${r.coach}　${titles(r)}${status(r)}</div></div>
+ <div class="advice">${icon('msg')}<div><b>上节交接建议</b>${esc(r.next)}${r.studentNotes?`<p>${esc(r.studentNotes)}</p>`:''}</div></div>`:'<div class="advice">首次开课，暂无历史交接</div>'}</section>
+ <section class="box"><div class="between wrapline">${heading('users','本节上课学员')}<span class="count" id="present" aria-live="polite"></span></div>
+ ${p.members.map((m,i)=>`<div class="member"><div><strong>${esc(m.name)}</strong> <small>${esc(m.tag)}</small></div>
+ <div class="attendance" id="att${i}"></div>
+ <input id="student${i}" aria-label="${esc(m.name)}的个体记录" value="${esc(roll[i].note)}" maxlength="120" placeholder="选填 · 表现或动作卡点" oninput="roll[${i}].note=this.value"></div>`).join('')}</section>
+ <section class="box">${heading('file','本节授课确认 & 提交交接')}
+ <div class="between field wrapline"><b>本节预设模块　<span id="planLabel"></span></b>
+ <button type="button" class="outline" onclick="adjust(this)">临时调整模块</button></div>
+ <div class="row plan" id="plan"></div><div id="picker" class="field" hidden></div>
+ <div class="field"><div class="legend req">掌握度</div><div class="grades"></div></div>
+ <div class="field"><label for="next" class="req">下节课交接建议</label><textarea id="next" rows="2" required maxlength="400" placeholder="下一节先练什么？请提醒接课教练"></textarea>
+ <div class="chips" style="margin-top:7px">${phrases.map((x,i)=>`<button class="phrase" type="button" onclick="fillPhrase(${i})">＋ ${x}</button>`).join('')}</div></div>
+ <div class="field"><div class="between"><label for="comment">家长版一句话简评<small>选填</small></label><button type="button" class="link" onclick="autoComment()">${icon('star')}自动生成</button></div>
+ <textarea id="comment" rows="2" maxlength="500" placeholder="留空时按模块与掌握度生成简评"></textarea></div>
+ <button class="primary" type="submit">${icon('send')}提交本节交接并打卡消课</button></section></form>`;
+ $('#entry').onsubmit=e=>submitRecord(e,t.code);
+ $('#entry').addEventListener('change',e=>{
+  if(e.target.matches('input,textarea')){
+   e.target.value=privateText(e.target.value);
+   e.target.oninput?.();
+  }
+ });
+ $('#next').value=d?.next||'';$('#comment').value=d?.comment||'';$('#comment').dataset.auto=d?.auto||'';
+ roll.forEach((m,i)=>mark(i,m.present));renderPlan();selectGrade(grade);
+}
+function mark(i,present){
+ roll[i].present=present;
+ const input=$('#student'+i);
+ input.disabled=!present;
+ input.value=present?roll[i].note:'';
+ $('#att'+i).innerHTML=['到课','请假'].map((x,j)=>`<button type="button" aria-pressed="${present===!j}" onclick="mark(${i},${!j})">${x}</button>`).join('');
+ $('#present').textContent=`本节实到 ${roll.filter(m=>m.present).length} / ${roll.length} 人`;
+}
+function renderPlan(){
+ const planned=currentTask().planned;
+ $('#planLabel').innerHTML=tag(planned.length===chosen.length&&planned.every(x=>chosen.includes(x))?'运营已预设':'现场已调整','c2');
+ $('#plan').innerHTML=pills(chosen)||'<small>请至少选择一个模块</small>';
+}
+function adjust(button){
+ const picker=$('#picker');picker.hidden=!picker.hidden;
+ button.textContent=picker.hidden?'临时调整模块':'收起选择';
+ if(!picker.hidden)renderGroups();
+}
+function renderGroups(){
+ const level=levelKeys[group],home=db.people[selected].level;
+ $('#picker').innerHTML=`<div class="between wrapline"><div class="tabs" id="groups">${tabs(levelKeys,group,'changeGroup')}</div><span id="chosen">${levels[level]} · 已选 ${chosen.length} 项</span></div><div class="chips" id="skills"></div>`;
+ $('#groups').children[levelKeys.indexOf(home)].classList.add('related');
+ const visible=forLevel(level).concat(chosen.filter(id=>!id.startsWith(level)).map(id=>modules[id]));
+ $('#skills').innerHTML=visible.map(m=>`<button type="button" class="${chosen.includes(m.id)?'on':''}" aria-pressed="${chosen.includes(m.id)}" title="${m.lesson}" onclick="toggleSkill('${m.id}')">${chosen.includes(m.id)?'✓ ':''}${m.id} ${m.title}</button>`).join('');
+}
+function changeGroup(i){group=i;renderGroups()}
+function toggleSkill(id){
+ chosen=chosen.includes(id)?chosen.filter(x=>x!==id):[...chosen,id];renderGroups();
+ if(role===0){renderPlan();refreshAuto()}
+}
+
+function selectGrade(i){
+ grade=i;$('.grades').innerHTML=tabs(grades.map((x,j)=>icon(['reset','half','ok'][j])+x),grade,'selectGrade');
+ Array.from($('.grades').children).forEach((b,j)=>b.classList.add('c'+j));refreshAuto();
+}
+function fillPhrase(i){const el=$('#next');if(!el.value.includes(suggestions[i]))el.value+=suggestions[i]}
+function summary(){
+ return '这节课练习了'+titles({list:chosen})+'，'+['下次会分步复练，把动作做稳。','动作已基本成型，下次继续巩固。','表现稳定，可以进入下一阶段练习。'][grade];
+}
+function refreshAuto(){const el=$('#comment');if(el?.dataset.auto && el.value===el.dataset.auto)el.value=el.dataset.auto=chosen.length?summary():''}
+function autoComment(){if(!chosen.length)return toast('请先选择今日模块');const el=$('#comment');el.value=el.dataset.auto=summary()}
+function submitRecord(e,code){
+ e.preventDefault();
+ const t=currentTask();
+ if(!t||t.code!==code)return;
+ if(left(t.id)<=0)return toast('课时已用完，请联系运营先续费');
+ if(!chosen.length)return toast('请至少选择一个本节模块');
+ if(!$('#next').value.trim())return toast('请填写下节课交接建议');
+ const present=roll.filter(m=>m.present),absent=roll.filter(m=>!m.present).map(m=>m.name);
+ const studentNotes=present.filter(m=>m.note.trim()).map(m=>m.name+'：'+m.note.trim()).join('；');
+ const attendance=(absent.length?'到课 ':'全勤 ')+present.length+'/'+roll.length+(absent.length?'（请假：'+absent.join('、')+'）':'');
+ const record={code,date:today(),id:t.id,coach:t.coach,hours:1,list:[...chosen],grade:grades[grade],
+  attendance,present:present.map(m=>m.name),absent,studentNotes,note:'',
+  next:$('#next').value.trim(),comment:$('#comment').value.trim()||summary()};
+ if(!commit(d=>{
+  d.schedules.find(x=>x.code===code).status='已完成';
+  d.records.push(record);
+ }))return;
+ feedback=t.id;drafts.delete(code);active='';coachView();window.scrollTo(0,0);
+ toast('本节交接已提交，已同步至下任教练、运营端与老板看板');
+}
+function recordView(r){
+ return `<div class="timeline"><strong>${r.date}　${r.coach}</strong><p>${titles(r)}　${status(r)}</p>
+ <p>${esc(r.attendance)}${r.present?.length?'　到课名单　'+esc(r.present.join('、')):''}</p>
+ ${r.note?`<p>重点关注　${esc(r.note)}</p>`:''}${r.studentNotes?`<p>个体记录　${esc(r.studentNotes)}</p>`:''}
+ <p>下节建议　${esc(r.next)}</p><p class="muted">家长简评　${esc(r.comment)}</p></div>`;
+}
+function review(code){
+ const r=completed().find(x=>x.code===code);
+ if(r)show(db.people[r.id].name,`<div class="section">${recordView(r)}</div><button class="outline" onclick="showHistory(${r.id})">查看本班历史记录（共 ${past(r.id).length} 节）</button>`);
+}
+function showHistory(id){
+ if(role===0&&!mine().some(t=>t.id===id)&&!completed().some(r=>r.id===id))return;
+ const p=db.people[id];
+ show(p.name,`<p class="muted">${p.type} · ${p.level} · 历史交接</p>${risk(p)?warning(p):''}<div class="section">${past(id).map(recordView).join('')||empty('暂无记录')}</div>`);
+}
+function operations(i=sub){
+ sub=i;
+ $('#view').innerHTML=`<div class="tabs sub">${tabs([icon('date')+'排课与派单',icon('warn')+'待续费红灯名单（'+urgent().length+'）',icon('msg')+'家长学习进度反馈卡',icon('users')+'全馆总档 & 新生插班参考'],i,'operations')}</div><div id="ops"></div>`;
+ if(i===0)return dispatchView();
+ if(i===2)return report();
+ if(i===3)return profilesView();
+ $('#ops').innerHTML=`${heading('time','剩余 3 节及以下 <small>按剩余课时升序</small>')}
+ <div class="pair section">${urgent().map(id=>{
+  const p=db.people[id],r=past(id)[0];
+  return `<div class="box"><div class="row">${badge(p)}<h3>${esc(p.name)}</h3>${tag(p.type)}</div>
+  <p class="detail"><span class="label">家长 / 联系人</span>${esc(p.contact||'待补充')}</p>
+  <div class="detail"><span class="label">最新进度</span><div class="row">${titles(r)}${status(r)}</div></div>
+  <div class="between section"><div class="row">${tag('剩余 '+left(id)+' 节','c0')}<small>已消 ${used(id)} / 总购 ${p.total} 节</small></div>
+  <button class="primary" onclick="renew(${id})">一键模拟续费 +10 节</button></div></div>`;
+ }).join('')||empty('当前没有待续费档案')}</div>`;
+}
+function dispatchView(){
+ $('#ops').innerHTML=`<div class="grid"><form id="dispatch" class="box">${heading('date','新建排课派单')}
+ <div class="field"><label for="person">班级 / 私教</label>${choose('person',0,'planFor(+this.value)')}</div>
+ <div class="fields"><div><label for="day">上课日期</label><input type="date" id="day" required value="${today()}"></div>
+ <div><label for="assign">指派教练</label>${pick('assign',coaches,0)}</div>
+ <div><label for="start">开始时间</label><input type="time" id="start" required value="10:00"></div>
+ <div><label for="end">结束时间</label><input type="time" id="end" required value="11:30"></div></div>
+ <div class="field"><div class="legend req">本节预设模块　<span id="home"></span></div><div id="picker"></div></div>
+ <div class="field"><label for="memo">运营备注<small>选填 · 教练可见</small></label><input id="memo" maxlength="200" placeholder="出勤提醒或教学要求，请勿填写联系方式及费用"></div>
+ <button class="primary section" type="submit">${icon('send')}派单给教练</button></form>
+ <section class="box"><div class="between wrapline">${heading('file','排课任务列表')}<div class="tabs" id="filters"></div></div><div id="tasks"></div></section></div>`;
+ $('#dispatch').onsubmit=dispatch;planFor(0);taskList(taskFilter);
+}
+function planFor(id){
+ selected=id;chosen=[];const level=db.people[id].level;
+ group=levelKeys.indexOf(level);$('#home').innerHTML=tag(level+' '+levels[level],'c2');renderGroups();
+}
+function dispatch(e){
+ e.preventDefault();
+ if(!chosen.length)return toast('请至少选择一个预设模块');
+ const day=$('#day').value,start=$('#start').value,end=$('#end').value;
+ if(!day||!start||!end||start>=end)return toast('请填写日期，结束时间须晚于开始时间');
+ const teacher=coaches[+$('#assign').value],time=day+' '+start+'-'+end;
+ const task={code:'SCH-'+String(db.serial+1).padStart(2,'0'),id:selected,time,coach:teacher,planned:[...chosen],memo:$('#memo').value.trim(),status:'待上课'};
+ if(!commit(d=>{d.serial++;d.schedules.push(task)}))return;
+ $('#memo').value='';planFor(selected);taskList(0);
+ toast('已派给'+teacher+'，切换至教练端即可查看');
+}
+function taskList(i){
+ taskFilter=i;
+ const states=['待上课','已完成','全部'];
+ $('#filters').innerHTML=tabs(states,i,'taskList');
+ const list=db.schedules.filter(t=>i===2||t.status===states[i]).sort((a,b)=>a.time.localeCompare(b.time));
+ $('#tasks').innerHTML=list.map(t=>`<div class="item">
+ <div class="between"><b>${t.time}</b>${tag(t.status,t.status==='待上课'?'c3':'c2')}</div>
+ <p>${esc(db.people[t.id].name)}　·　${t.coach}</p><p class="row">${pills(t.planned)}</p>
+ <div class="between"><small>${t.code}　${esc(t.memo)}</small>${t.status==='待上课'?`<button class="link cancel" onclick="cancelTask('${t.code}')">取消排课</button>`:''}</div></div>`).join('')||empty('暂无排课任务');
+}
+function cancelTask(code){
+ if(!pending().some(t=>t.code===code))return;
+ show('取消排课',`<p class="section">确认取消 ${code}？该课程将从教练待上列表移除，不扣课时。</p><button class="primary section" onclick="removeTask('${code}')">确认取消</button>`);
+}
+function removeTask(code){
+ modal.close();
+ if(!pending().some(t=>t.code===code))return;
+ if(!commit(d=>d.schedules=d.schedules.filter(t=>t.code!==code)))return;
+ drafts.delete(code);taskList(taskFilter);toast('排课已取消');
+}
+function profilesView(){
+ $('#ops').innerHTML=`<div class="between wrapline">${heading('users','全馆总档 · '+ids().length+' 个档案')}<button class="primary" onclick="newProfile()">＋ 新增班级/私教</button></div>
+ <div class="box section scroll"><table><thead><tr>${['班级 / 私教','学员名单','在读 / 上限','空位','剩余 / 总购','最近进度','联系人','交接'].map(x=>'<th>'+x+'</th>').join('')}</tr></thead>
+ <tbody>${db.people.map((p,i)=>`<tr><td><b>${esc(p.name)}</b><br>${p.level} · ${p.type}</td><td>${esc(roster(p))}</td>
+ <td>${p.size} / ${p.cap}</td><td>${p.size<p.cap?tag('可插班 '+(p.cap-p.size)+' 人','c2'):tag('满班')}</td>
+ <td>${tag(left(i)+' / '+p.total,left(i)<=3?'c0':'c2')}</td><td>${titles(past(i)[0])}<br>${status(past(i)[0])}</td>
+ <td>${esc(p.contact||'待补充')}</td><td><button class="link" onclick="showHistory(${i})">历史</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function renew(id){
+ if(left(id)>3||!commit(d=>d.people[id].total+=10))return;
+ operations(1);toast(db.people[id].name+' 已续费 10 节，剩余 '+left(id)+' 节');
+}
+function newProfile(){
+ show('新增班级/私教',`<form id="newForm">
+ <div class="field"><label for="pname">档案名称 *</label><input id="pname" required maxlength="45" placeholder="如：周五晚成人基础班"></div>
+ <div class="fields"><div><label for="type">课型</label>${pick('type',types,0,'syncType()')}</div><div><label for="level">级别</label>${pick('level',levelKeys.map(l=>l+' '+levels[l]),0)}</div>
+ ${[['cap','人数上限',5],['total','总购课时',10],['base','历史已消',0]].map(([k,t,v])=>`<div><label for="${k}">${t}</label><input id="${k}" required type="number" min="${k==='base'?0:1}" max="9999" value="${v}"></div>`).join('')}</div>
+ <div class="field"><label for="members">学员名单 * <small>用逗号或顿号分隔，可用中文括号加标签</small></label><input id="members" required placeholder="如：乐乐、小宇（左手持拍）"></div>
+ ${[['contact','家长 / 联系人','演示请用脱敏号码'],['goal','核心目标','本阶段希望学会什么？'],['health','伤病 / 禁忌','无特殊情况可留空']].map(([k,t,h])=>`<div class="field"><label for="${k}">${t}</label><input id="${k}" maxlength="150" placeholder="${h}"></div>`).join('')}
+ <div role="alert" id="err" style="color:#c33636"></div><button type="submit" class="primary section">保存档案</button></form>`);
+ $('#newForm').onsubmit=saveProfile;
+}
+function syncType(){
+ const i=+$('#type').value;
+ $('#cap').value=[5,4,1,2][i];$('#level').value=i===1||i===3?3:0;
+}
+function saveProfile(e){
+ e.preventDefault();
+ const value=k=>$('#'+k).value.trim(),t=+value('type');
+ const members=parseMembers(value('members'));
+ const p={name:value('pname'),type:types[t],level:levelKeys[+value('level')],members,size:members.length,cap:+value('cap'),total:+value('total'),base:+value('base'),contact:value('contact'),goal:value('goal')||'首课评估后确定目标',care:value('health')||'无'};
+ const error=s=>$('#err').textContent=s;
+ if(!p.name||db.people.some(x=>x.name===p.name))return error('请填写不重复的档案名称');
+ if(!p.size||members.some(m=>!m.name)||new Set(members.map(m=>m.name)).size!==p.size)return error('请填写学员名单，同名学员请用不同昵称');
+ if(p.size>p.cap||p.base>p.total)return error('在读人数或历史已消超过上限');
+ if(t>1&&p.cap!==t-1)return error('私教人数上限应与课型一致');
+ if(t<2&&p.level[0]!==['S','A'][t])return error('请选择与课型相符的级别');
+ if(!commit(d=>d.people.push(p)))return error('保存失败，请关闭弹窗并刷新页面后重试');
+ modal.close();operations(3);toast('档案已建立，请到排课与派单指派教练');
+}
+let reportText='';
+function report(i=feedback){
+ feedback=i;
+ const p=db.people[i],all=past(i),recent=all.slice(0,4),catalog=forLevel(p.level);
+ const learned=catalog.filter(m=>all.find(r=>r.list.includes(m.id))?.grade===grades[2]).length;
+ const progress=`本阶段技能解锁　${learned} / ${catalog.length}`;
+ const goal=recent[0]?(recent[0].grade===grades[2]?'在实战中运用':'继续练习')+titles(recent[0])+'，'+(recent[0].grade===grades[2]?'练习不同落点的衔接。':'重点做到'+modules[recent[0].list[0]].test+'。'):p.goal;
+ const attendance=recent[0]?.attendance.split('（')[0]||'暂无记录';
+ const comment=recent[0]?.comment||'首课后更新学习简评';
+ const list=recent.map(r=>({title:r.date.slice(5)+'　'+r.coach,grade:r.grade,points:r.list.map(x=>modules[x].title+' · 过关标准为'+modules[x].test)}));
+ reportText=['【羽动羽球馆 · 阶段学习进度反馈卡】',p.name+'　'+p.level+' '+levels[p.level],progress,...list.map(r=>[r.title+'　'+r.grade,...r.points].join('\n')),'最近出勤　'+attendance,'教练简评　'+comment,'下阶段目标　'+goal].join('\n\n');
+ $('#ops').innerHTML=`<div class="split"><div class="box"><label for="student">选择学员 / 班级</label>${choose('student',i,'report(+this.value)')}
+ <p class="muted section">按模块最近一次评价计算，达到「可推进下阶段」才计入解锁。卡片展示最近四节课内的练习记录。</p>
+ <button class="primary section" onclick="copyText()">${icon('copy')}一键复制微信文字版反馈</button></div>
+ <article class="poster"><div class="cover">${artwork.replaceAll('mesh','pmesh').replaceAll('rim','prim').replaceAll('feather','pfeather')}羽动羽球馆　/　阶段学习进度反馈卡<h2>${esc(p.name)}</h2>
+ <div class="between">${p.level} · ${levels[p.level]}<b>${progress}</b></div><div class="bar"><i style="width:${100*learned/catalog.length}%"></i></div></div>
+ <div>${heading('racket','近期练习与过关标准')}${list.map(r=>`<div class="item"><div class="between"><b>${r.title}</b>${tag(r.grade,'c'+grades.indexOf(r.grade))}</div>${r.points.map(x=>`<p>${x}</p>`).join('')}</div>`).join('')||empty('暂无上课记录')}
+ <p class="section">最近出勤　${esc(attendance)}</p><div class="advice">${icon('msg')}<div><b>教练简评</b>${esc(comment)}</div></div>
+ <div class="section"><b>下阶段目标</b><p>${esc(goal)}</p></div></div></article></div>`;
+}
+async function copyText(){
+ const text=reportText;
+ try{await navigator.clipboard.writeText(text)}
+ catch{
+  const tmp=document.createElement('textarea');tmp.value=text;tmp.style.position='fixed';tmp.style.top='0';document.body.append(tmp);tmp.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}tmp.remove();
+  if(!ok){show('请长按或按 Ctrl+C 复制',`<textarea rows="14" readonly>${esc(text)}</textarea>`);$('dialog textarea').select();return}
+ }
+ toast('微信文字版反馈已复制');
+}
+function dashboard(){
+ const month=today().slice(0,7),arr=db.records.filter(r=>r.date.startsWith(month)),total=sum(arr),red=urgent(),stuck=ids().filter(i=>streak(i)>=2);
+ const pct=n=>total?100*n/total:0;
+ let offset=0;
+ const ring=categories.map((c,i)=>{
+  const n=sum(arr.filter(r=>category(db.people[r.id])===c)),part=pct(n),color=['#0f766e','#10b981','#f59e0b'][i];
+  const circle=`<circle cx="60" cy="60" r="48" pathLength="100" stroke="${color}" stroke-dasharray="${part} ${100-part}" stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)"/>`;
+  offset+=part;
+  return {circle,legend:`<div class="between"><span><i class="dot" style="background:${color};display:inline-block;width:10px;height:10px"></i> ${c}</span><b>${n} 节</b><small>${part.toFixed(1)}%</small></div>`};
+ });
+ $('#view').innerHTML=`<div class="kpis">${[['本月总消课节数',total,'节','chart',2],['在读班级 & 私教',ids().length,'个','users',3],['待续费预警',red.length,'个','time',0],['教学滞留预警',stuck.length,'个','warn',1]].map(([s,n,u,k,c])=>`<div class="box c${c}"><div class="between muted">${s}<span class="symbol">${icon(k)}</span></div><div class="metric">${n}<small>${u}</small></div></div>`).join('')}</div>
+ <div class="pair section"><div class="box">${heading('chart','本月各教练授课节数 <small>课时费核对</small>')}
+ ${coaches.map(name=>{const n=sum(arr.filter(r=>r.coach===name));return `<div class="coachbar">${name}<div class="bar"><i style="width:${pct(n)}%"></i></div><b>${n} 节</b><small>${pct(n).toFixed(1)}%</small></div>`}).join('')}</div>
+ <div class="box">${heading('racket','课型消课结构分布')}<div class="donut"><div><svg width="100%" viewBox="0 0 120 120" fill="none" stroke-width="15"><circle cx="60" cy="60" r="48" stroke="#ecf1f5"/>${ring.map(x=>x.circle).join('')}</svg><strong>${total}<small>本月课时</small></strong></div><div>${ring.map(x=>x.legend).join('')}</div></div></div></div>
+ <div class="pair section"><div class="box">${heading('time','待续费紧迫名单')}
+ ${red.map(i=>{const p=db.people[i];return `<div class="item"><div class="between"><b>${esc(p.name)}</b>${tag('剩余 '+left(i)+' 节','c0')}</div><p class="muted">${p.type} · ${esc(p.contact||'暂无联系人')}</p><p>${titles(past(i)[0])}</p></div>`}).join('')||empty('暂无待续费档案')}</div>
+ <div class="box">${heading('warn','教学滞留与卡点预警')}
+ ${stuck.map(i=>{const a=past(i).slice(0,streak(i));return `<div class="item"><div class="between"><b>${esc(db.people[i].name)}</b>${tag('连续 '+a.length+' 次需复练','c1')}</div><p>${[...new Set(a.flatMap(r=>r.list))].map(x=>modules[x].title).join('、')}</p>
+ <div class="advice">${icon('msg')}<div><b>${a[0].coach} · 下节交接建议</b>${esc(a[0].next)}</div></div><button class="link" onclick="showHistory(${i})">查看历次交接 ${icon('next')}</button></div>`}).join('')||empty('暂无连续两次需复练的档案')}</div></div>`;
+}
+const focusPoints=[
+ ['高远球引拍掉肘','侧面观察引拍时肘部是否贴身，拍头是否过早下落。','空挥时在架拍位置停一拍，再接定点慢球，比较前后两组落点。'],
+ ['反手过渡总是被动','观察转身后触球点是否落到身体后方。','分开练转身、抬肘和触球，每组五球，先把球送过网再调整深度。'],
+ ['接发抢不到高点','看对手发球时，拍头是否还在腰部以下。','先举拍再启动，交替练习推腰和放网，记录十球中主动接发的次数。'],
+ ['双打轮转容易漏中路','回看起球转防和下压转攻时，两人是否同时往前冲。','用慢球演练前后站与左右站的切换，每拍喊出中路由谁负责。']
+];
+function library(i=lib){
+ lib=i;
+ const cards=i===5?focusPoints.map(([title,lesson,test],j)=>({id:'私教 0'+(j+1),title,lesson,test})):forLevel(levelKeys[i]);
+ $('#view').innerHTML=`<div class="tabs sub">${tabs([...levelKeys.map(l=>levels[l]+' '+l),'私教高频卡点'],i,'library')}</div><div class="lib">${cards.map(m=>`<article class="box"><div>${tag(m.id,'c2')}</div><h3>${m.title}</h3><p>${m.lesson}</p><div class="note"><b>${i===5?'拆解练习':'过关标准'}</b><br>${m.test}</div></article>`).join('')}</div>`;
+}
+function downloadCSV(){
+ const data=role===3?[['模块编号','名称','教学内容','过关标准'],...rows(syllabus)]:
+ role===0?[['排课编号','上课日期','关联档案','授课教练','消耗课时','今日模块','掌握度','出勤情况','逐人记录','下节交接建议','家长版一句话简评'],...completed().map(r=>[r.code,r.date,db.people[r.id].name,r.coach,r.hours,r.list.join(' '),r.grade,r.attendance,r.studentNotes,r.next,r.comment].map(privateText))]:
+ role===1&&sub===0?[['排课编号','上课日期时段','关联档案','指派教练','预设模块','运营备注','排课状态'],...db.schedules.map(t=>[t.code,t.time,db.people[t.id].name,t.coach,t.planned.join(' '),t.memo,t.status])]:
+ [['档案','课型','级别','人数','上限','总购','已消','剩余','联系','最新进度','掌握度','连续复练','学员名单'],...db.people.map((p,i)=>[p.name,p.type,p.level,p.size,p.cap,p.total,used(i),left(i),p.contact,titles(past(i)[0]),past(i)[0]?.grade||'',streak(i),roster(p)])];
+ const csv=data.map(row=>row.map(x=>'"'+String(x).replace(/^\s*[=+\-@]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='羽动_'+['我的已完成交接',sub===0?'排课派单':'全馆总档','全馆总档','教学大纲'][role]+'_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+// 同一浏览器允许本地文件共享存储时，其他演示窗口也可即时看到变动。
+window.addEventListener('storage',event=>{
+ if(event.key!==key || event.newValue===snapshot)return;
+ const fresh=event.newValue?JSON.parse(event.newValue):seed();
+ if(role===0)keepDraft();
+ snapshot=event.newValue;db=fresh;
+ if(!db.people[feedback])feedback=0;
+ if(modal.open)modal.close();
+ for(const [code,d] of drafts)if(!pending().some(t=>t.code===code&&JSON.stringify(t)===d.task))drafts.delete(code);
+ render();
+ toast('演示数据已在其他窗口更新');
+});
+render();
+</script></body></html>
