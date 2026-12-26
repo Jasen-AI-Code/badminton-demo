@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>羽动羽球馆 · 教学进度与运营协同系统</title>
+<title>领动羽球馆 · 教学进度与运营协同系统</title>
 <style>
 :root{--g:#0f766e;--mint:#10b981;--dark:#15273a;--muted:#647489;--line:#e3e9ef;--pale:#ecf9f5;--red:#ef4444;--orange:#f59e0b}
 *{box-sizing:border-box;min-width:0}
@@ -211,10 +211,10 @@ th,td{padding:15px 12px;border-bottom:1px solid var(--line)}th{background:#eff8f
 </style></head>
 <body>
 <header><div class="wrap between">
-<div class="brand"><div class="logo"><svg width="35" height="35" viewBox="0 0 40 40"><g transform="rotate(43 20 20)" fill="white"><path d="M5 6 Q10 1 14 5L17 24H13ZM16 5Q20 1 24 5L21 24H19ZM26 5Q30 1 35 6L27 24H23Z"/><path d="M13 26H27A7 8 0 0 1 13 26" fill="#c8ffbb"/></g></svg></div><div><strong>羽动羽球馆</strong><small>教学进度与运营协同系统</small></div></div>
+<div class="brand"><div class="logo"><svg width="35" height="35" viewBox="0 0 40 40"><g transform="rotate(43 20 20)" fill="white"><path d="M5 6 Q10 1 14 5L17 24H13ZM16 5Q20 1 24 5L21 24H19ZM26 5Q30 1 35 6L27 24H23Z"/><path d="M13 26H27A7 8 0 0 1 13 26" fill="#c8ffbb"/></g></svg></div><div><strong>领动羽球馆</strong><small>教学进度与运营协同系统</small></div></div>
 <nav aria-label="切换视角"></nav><div class="tools"></div></div></header>
 <main class="wrap"></main>
-<footer>羽动羽球馆　·　离线演示版　·　<span id="storage">数据仅保存在本机浏览器</span></footer>
+<footer>领动羽球馆　·　离线演示版　·　<span id="storage">数据仅保存在本机浏览器</span></footer>
 <dialog aria-labelledby="dialogTitle"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -352,7 +352,7 @@ function seed(){
  const tasks=rows(schedules).map(([code,time,id,coach,planned,memo,status])=>({code,time,id:+id,coach,planned:planned.split(' '),memo,status}));
  return {people,records,schedules:tasks,serial:tasks.length};
 }
-const key='yudong.demo.v2',today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+const key='lingdong.demo.v2',today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
 let db=seed(), persistent=true, snapshot=null;
 try{
  snapshot=localStorage.getItem(key);
@@ -690,11 +690,11 @@ function report(i=feedback){
  const attendance=recent[0]?.attendance.split('（')[0]||'暂无记录';
  const comment=recent[0]?.comment||'首课后更新学习简评';
  const list=recent.map(r=>({title:r.date.slice(5)+'　'+r.coach,grade:r.grade,points:r.list.map(x=>modules[x].title+' · 过关标准为'+modules[x].test)}));
- reportText=['【羽动羽球馆 · 阶段学习进度反馈卡】',p.name+'　'+p.level+' '+levels[p.level],progress,...list.map(r=>[r.title+'　'+r.grade,...r.points].join('\n')),'最近出勤　'+attendance,'教练简评　'+comment,'下阶段目标　'+goal].join('\n\n');
+ reportText=['【领动羽球馆 · 阶段学习进度反馈卡】',p.name+'　'+p.level+' '+levels[p.level],progress,...list.map(r=>[r.title+'　'+r.grade,...r.points].join('\n')),'最近出勤　'+attendance,'教练简评　'+comment,'下阶段目标　'+goal].join('\n\n');
  $('#ops').innerHTML=`<div class="split"><div class="box"><label for="student">选择学员 / 班级</label>${choose('student',i,'report(+this.value)')}
  <p class="muted section">按模块最近一次评价计算，达到「可推进下阶段」才计入解锁。卡片展示最近四节课内的练习记录。</p>
  <button class="primary section" onclick="copyText()">${icon('copy')}一键复制微信文字版反馈</button></div>
- <article class="poster"><div class="cover">${artwork.replaceAll('mesh','pmesh').replaceAll('rim','prim').replaceAll('feather','pfeather')}羽动羽球馆　/　阶段学习进度反馈卡<h2>${esc(p.name)}</h2>
+ <article class="poster"><div class="cover">${artwork.replaceAll('mesh','pmesh').replaceAll('rim','prim').replaceAll('feather','pfeather')}领动羽球馆　/　阶段学习进度反馈卡<h2>${esc(p.name)}</h2>
  <div class="between">${p.level} · ${levels[p.level]}<b>${progress}</b></div><div class="bar"><i style="width:${100*learned/catalog.length}%"></i></div></div>
  <div>${heading('racket','近期练习与过关标准')}${list.map(r=>`<div class="item"><div class="between"><b>${r.title}</b>${tag(r.grade,'c'+grades.indexOf(r.grade))}</div>${r.points.map(x=>`<p>${x}</p>`).join('')}</div>`).join('')||empty('暂无上课记录')}
  <p class="section">最近出勤　${esc(attendance)}</p><div class="advice">${icon('msg')}<div><b>教练简评</b>${esc(comment)}</div></div>
@@ -747,7 +747,7 @@ function downloadCSV(){
  role===1&&sub===0?[['排课编号','上课日期时段','关联档案','指派教练','预设模块','运营备注','排课状态'],...db.schedules.map(t=>[t.code,t.time,db.people[t.id].name,t.coach,t.planned.join(' '),t.memo,t.status])]:
  [['档案','课型','级别','人数','上限','总购','已消','剩余','联系','最新进度','掌握度','连续复练','学员名单'],...db.people.map((p,i)=>[p.name,p.type,p.level,p.size,p.cap,p.total,used(i),left(i),p.contact,titles(past(i)[0]),past(i)[0]?.grade||'',streak(i),roster(p)])];
  const csv=data.map(row=>row.map(x=>'"'+String(x).replace(/^\s*[=+\-@]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='羽动_'+['我的已完成交接',sub===0?'排课派单':'全馆总档','全馆总档','教学大纲'][role]+'_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='领动_'+['我的已完成交接',sub===0?'排课派单':'全馆总档','全馆总档','教学大纲'][role]+'_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 // 同一浏览器允许本地文件共享存储时，其他演示窗口也可即时看到变动。
 window.addEventListener('storage',event=>{
