@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>领动羽球馆 · 个人带课本</title>
+<style>
+:root{--g:#0f766e;--mint:#10b981;--ink:#15273a;--muted:#647489;--line:#e3e9ef;--pale:#ecf9f5;--red:#ef4444;--orange:#f59e0b;--shadow:0 5px 20px #15273a06}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f5f7fa;color:var(--ink);font:14px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:11px;background:white;padding:10px 12px;min-height:44px}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1.35;transition:background .15s,border-color .15s}
+button:active{transform:translateY(1px)}
+button:disabled,input:disabled{opacity:.55;background:#eef1f5}
+button:hover{border-color:var(--g)}
+:focus-visible{outline:3px solid #4cc7a5;outline-offset:1px}
+.primary,.on{background:var(--g);border-color:var(--g);color:white}
+.primary:hover,.on:hover{background:#0a655e}
+.soft,.tag,.note{color:var(--g);background:var(--pale);border-color:transparent}
+.danger{color:#b83232;background:#fef2f2;border:1px solid #fecaca}
+.warn{color:#985400;background:#fff6e5;border-color:#ffdd9b}
+.muted,small,.sub{color:var(--muted)}
+small,.sub{font-size:12.5px}
+.gray{color:var(--muted);background:#f2f5f8;border-color:transparent}
+.link{border:none;color:var(--g);padding:5px;background:transparent;font-size:13px}
+.icon{padding:8px;min-width:42px}
+.ico{width:19px;height:19px;vertical-align:middle;flex:none}
+label{display:block;font-weight:600}
+label>input,label>textarea,label>select{margin-top:6px}
+input,textarea,select{width:100%;font-weight:400;display:block}
+input[type=checkbox]{display:inline-block;width:18px;min-height:18px;accent-color:var(--g);vertical-align:middle;margin:0 5px 0 0}
+textarea{resize:vertical;min-height:76px}
+summary{font-weight:600;color:var(--g);padding:11px 0}
+p,h1,h2,h3,h4{margin:0}
+h1{font-size:21px;line-height:1.42}
+h2{font-size:18px;letter-spacing:.2px}
+h3{font-size:16px}
+h4{font-size:14px}
+hr{border:none;border-top:1px solid var(--line);width:100%;margin:2px 0}
+[hidden]{display:none!important}
+.row,.between,.wrap,.brand{display:flex;gap:9px;align-items:center}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap;gap:7px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.grow{flex:1}
+.full{width:100%}
+.two,.three,.four,.grid,.columns{display:grid;gap:10px;align-items:start}
+.two{grid-template-columns:repeat(2,1fr)}
+.three{grid-template-columns:repeat(3,1fr)}
+.four{grid-template-columns:repeat(4,1fr)}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr));gap:16px;align-items:stretch}
+.columns{grid-template-columns:4fr 5fr;gap:18px}
+.box,dialog,.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:19px}
+.note,.notice{padding:11px 13px;border-radius:11px;white-space:pre-line}
+.tag{font-size:12px;font-weight:650;display:inline-block;padding:3px 8px;border-radius:7px}
+.big{font-size:15px;padding:6px 10px;white-space:nowrap;flex:none}
+.banner{position:relative;overflow:hidden;background:linear-gradient(116deg,#064a47,#0f766e 64%,#25ad8f);color:white;isolation:isolate}
+.art{position:absolute;right:0;bottom:0;width:100%;z-index:-1}
+.logo{width:43px;height:43px;background:var(--g);border-radius:14px;display:grid;place-items:center;flex:none}
+.brand b{font-size:17px}
+.brand small{display:block}
+.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px 14px}
+.gate>.box{width:min(100%,460px);padding:0;overflow:hidden;box-shadow:0 14px 50px #10534612}
+.gate .banner{padding:24px;min-height:145px}
+.gate .art{width:85%;right:-7%}
+.gate h1{max-width:55%}
+.gate form{padding:22px}
+.gate .primary,.save{min-height:52px;font-size:16px}
+.eye{position:relative}
+.eye input{padding-right:50px}
+.eye button{position:absolute;right:1px;bottom:1px;min-height:42px;background:transparent;border:none}
+main{max-width:1080px;margin:auto;padding:22px 24px 95px}
+header{margin-bottom:20px}
+#status{font-size:12px;padding:7px 10px;min-height:36px;border-radius:20px}
+.spinner{width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--g);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.kpi{flex-direction:column;align-items:flex-start;gap:6px;padding:15px 18px;font-size:13px;color:var(--muted)}
+.kpi strong{font-size:25px;font-weight:700;color:var(--g);line-height:1.15}
+.kpi.danger{background:#fef2f2;border-color:#fecaca}
+.kpi.danger strong,.kpi.danger{color:#c13333}
+.kpi .ico{color:var(--g)}
+nav{margin:18px 0 22px;gap:6px!important;background:white;border:1px solid var(--line);padding:5px;border-radius:16px}
+nav button{border:0;font-size:15px}
+.chips button,.chips .tag{border-radius:22px;font-size:13px}
+.filters{display:flex;gap:5px}
+.filters button{flex:auto;padding:8px 5px}
+.sample{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:4px 13px}
+.sample button{text-decoration:underline}
+.card h3{font-size:17px}
+.card .three,.grades{gap:6px}
+.three button{padding:10px 4px}
+.card .three{margin-top:auto}
+.track{height:8px;background:#e8eef1;border-radius:10px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--mint);border-radius:10px}
+.item{padding-top:13px;border-top:1px solid var(--line)}
+.timeline{border-left:3px solid #abe6d2;padding:0 0 14px 13px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.modules button{text-align:left;justify-content:flex-start;padding:9px 8px;font-size:13px}
+.grades button{height:100%;min-height:60px;font-size:13px}
+#toast{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:20;background:#15273a;color:white;border-radius:14px;max-width:93%;width:max-content;padding:12px 16px;box-shadow:0 6px 22px #0002}
+#toast button{margin-left:10px}
+dialog{color:inherit;width:min(94%,580px);max-height:90dvh;padding:18px;overscroll-behavior:contain}
+dialog::backdrop{background:#0f263c70;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+#dialogTitle{margin-bottom:12px}
+dialog.report{max-width:480px;padding:10px}
+.poster{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:white;font-size:13px}
+.poster .banner{padding:18px 15px;min-height:105px}
+.poster .art{width:74%;right:-10%}
+.poster .banner h2{max-width:60%;margin-top:7px}
+.poster .stack{padding:14px;gap:10px}
+.poster h4{color:var(--g)}
+.poster p{margin:3px 0}
+.total{padding:20px;border-radius:16px}
+.total strong{font-size:31px}
+.total .three{padding-top:12px;border-top:1px solid #ffffff50;margin-top:10px}
+.empty{text-align:center;padding:38px 12px;color:var(--muted)}
+@media(max-width:760px){
+ main{padding:14px 13px calc(106px + env(safe-area-inset-bottom))}
+ .columns{grid-template-columns:1fr}
+ .box{padding:15px}
+ nav{position:fixed;bottom:0;left:0;width:100%;margin:0;z-index:10;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;box-shadow:0 -4px 22px #15273a0b}
+ nav button{flex-direction:column;font-size:12px;padding:8px 0;gap:4px}
+ nav .ico{width:22px;height:22px}
+ header{flex-wrap:wrap;gap:6px!important;margin-bottom:13px}
+ header .row{gap:5px;margin-left:auto}
+ .brand b{font-size:15px}
+ .brand small{font-size:12px}
+ .logo{width:37px;height:37px;border-radius:12px}
+ .logo svg{width:30px}
+ .kpi{padding:12px 8px;border-radius:14px;font-size:12px}
+ .kpi strong{font-size:22px}
+ .kpi .ico{display:none}
+ .three{gap:7px}
+ .sample{padding:10px 12px 1px}
+ .sample button{padding-left:0}
+ .filters button{font-size:12px;padding:7px 2px}
+ .card .three button{font-size:13px}
+ .gate form{padding:18px}
+ .gate h1{font-size:19px}
+ input,select,textarea{font-size:16px}
+ dialog{padding:14px}
+ .smallBtn{font-size:13px;padding:8px}
+ .stack{gap:12px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" hidden role="status"></div>
+<dialog id="modal" aria-label="带课本操作"></dialog>
+<script>
+'use strict';
+const logo=`<div class="logo"><svg width="35" height="35" viewBox="0 0 40 40"><g transform="rotate(43 20 20)" fill="white"><path d="M5 6 Q10 1 14 5L17 24H13ZM16 5Q20 1 24 5L21 24H19ZM26 5Q30 1 35 6L27 24H23Z"/><path d="M13 26H27A7 8 0 0 1 13 26" fill="#c8ffbb"/></g></svg></div>`;
+const levels = {"S1":"少儿启蒙","S2":"少儿基础","S3":"少儿进阶","A1":"成人基础","A2":"成人进阶"};
+const syllabus = `S1-01|球感与协调性|正反手颠球、抛球拍面接球、敏捷梯/小折返游戏|正手连续颠球 15~20 个不掉
+S1-02|正反手握拍|正手菜刀式握拍（虎口对斜棱）、反手拇指顶宽面、放松握拍|听口令 2 秒内切对握拍不抓死
+S1-03|准备姿势与架拍|侧身、双脚略宽于肩、非持拍手举起指球、抬肘立拍|架拍不掉肘、拍头朝上不垂拍
+S1-04|原地高远挥拍|蹬转—倒拍—抬肘内旋鞭打—收拍至左腹|空挥动作连贯，不甩大臂不拍苍蝇
+S1-05|定点抛球击打|高点找甜区、体会挥拍发力时机|喂球 10 个能清脆打中 7 个以上
+S1-06|正手发球入门|左手放球与挥拍节奏配合|能稳定把球发过前发球线并有弧度
+S1-07|基础移动启蒙|并步左右移动、跨步上前、击球后回中心意识|听口令完成移动并主动回位
+S2-01|发球规范|正手发高远球、反手发网前小球（含发球违例规则）|正手发球过半场后区，反手贴网不冒高
+S2-02|移动高远球|并步/交叉步后退 + 侧身击球 + 蹬转回动|能退到后场把球稳定打过对方中后场
+S2-03|正反手网前挑球|右脚弓箭步上网（脚尖外展护膝）+ 手腕/拇指发力挑高|挑球到位且膝盖不内扣前冲
+S2-04|正反手放网搓球|高点击球、手指卸力贴网过|球贴网过，减少下网与送半场高球
+S2-05|平抽挡入门|身前举拍、小臂与手指快速闪动发力|能连续平抽 6~8 拍不盲目抡大臂
+S2-06|头顶球与反手过渡|头顶侧身击球、反手被动回挡过网|养成优先绕头顶意识，反手不瞎挥
+S2-07|启动步与六点步法|分腿启动步 + 简化米字步回中心|击球前有启动停顿，跑动不顺拐
+S2-08|半场对拉与规则|半场高远球对拉 + 单打发球站位/界线/计分|半场稳拉 10 拍以上，能打 11 分局
+S3-01|吊球与劈吊|与高远球同架拍、切击拍面控制落点与过网高度|动作具隐蔽性，落点在发球线附近
+S3-02|杀球与起跳杀|定点重杀/点杀、双脚起跳滞空压腕、杀完顺势上网|有明显下压线路，落地不失衡
+S3-03|网前勾对角与推球|二次发力推压后场、正反手勾对角|能用网前球调动对手重心
+S3-04|接杀防守体系|降重心提前架拍、接杀挑底线、挡网、抽直线反击|面对中等球速杀球能顶回后场或贴网挡住
+S3-05|被动反手高远/过渡|转身背网步法、抬肘鞭打抽底线或切网前过渡|后场反手被动球能摆脱不送半场机会球
+S3-06|全场多球连贯|固定套路（高-吊-搓-挑、杀上网封网、拉吊突击）|15~20 球多球连贯步法不乱
+S3-07|单/双打实战战术|发接发前三拍抢攻、双打轮转基础、赛后复盘|能独立打满 21 分制比赛并复盘关键失分点
+A1-01|握拍与手指发力|改掉苍蝇拍，体会松握→击球瞬间抓紧的闪动发力|握拍正确，小臂手腕放松能发出鞭打声
+A1-02|正手高远球发力链|侧身—蹬转—顶肘—内旋鞭打，打远不靠蛮力|定点多球稳定打到对方中后场
+A1-03|双打发接发入门|反手发贴网小球、偷发后场、接发举拍抢高点|发球不违例且贴网，接发能主动抢点
+A1-04|护膝基础步法|启动步、上网脚跟先落+脚尖外展、侧身并步后退|上网不顶膝盖，后退有侧身意识
+A1-05|网前基础控球|正反手挑后场、贴网放网、接杀轻挡|网前挑球过顶，放网贴网不出界
+A1-06|中前半场平抽挡|架拍在胸前、用小臂和手腕快挡快抽|能连续对抽 8 拍以上节奏不乱
+A1-07|杀球入门与防守站位|定点找准击球点下压、防守降重心分边站位|杀球不打框且下压有线路
+A1-08|双打基础站位原则|进攻前后站、防守左右站、发球后补位、中路归属|实战中不频繁撞拍或漏中路
+A2-01|后场动作一致性|高远、劈吊、点杀同架拍起手，真假结合|同一架拍可稳定出高远与吊球两种线路
+A2-02|杀上网与前场封网|后场重杀/点杀节奏控制，前场举拍抓扑与封直线|杀球后有连贯封网意识，前场敢抓扑
+A2-03|发接发前三拍抢攻|接发推腰/推底线、放网逼起球、抽压对手结合部|前三拍主动率明显提升
+A2-04|双打攻防轮转|起球退防守、下压转进攻的顺/逆时针补位|能随球路完成攻防站位切换
+A2-05|高强度抽压与接杀变线|接杀挡斜线网前、抽压追身、顶后场反客为主|防守不再只会盲目起高球
+A2-06|被动球摆脱|反手过渡网前、头顶被动抽直线、底线挡网|危机球能安全过渡争取回位时间
+A2-07|实战情景演练|二打一攻防、半场限制球路对抗、11 分局复盘|能在球局中执行既定战术套路`;
+const $=s=>document.querySelector(s);
+const icons={
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
+ eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ hide:'M3 3l18 18M3 10l-1 2q5 8 13 6M8 6q8-3 14 6l-3 4',
+ gear:'M9 2h6l.6 3 2 .9 2.5-1.1 2.5 4.4-2.5 2v2l2.3 2-2.7 4.5-2.9-1-1.5 1-.6 2.3h-5.3L9 19.5l-2-1-2.8 1-2.6-4.3L4 13v-2L1.6 9 4 4.7 6.7 6l2-1zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+
+ racket:'M11 14 3 22m3-5 2 2m-1-1 2-8m-2 8 8-2 M11 5C18-2 27 6 19 14S3 13 11 5Z M11 6l7 7m-4-9 6 6m-11 0 5 5m4-12-9 9m12-5-8 8',
+ file:'M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 5h6',
+ chart:'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15',
+ export:'M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5',
+ reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
+ shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8.5 12l2.5 2.5 5-5',
+ date:'M3 6h18v15H3zM7 3v5m10-5v5M3 11h18M8 16h1m5 0h1',
+ time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+ next:'m9 5 7 7-7 7',down:'m6 9 6 6 6-6',close:'M6 6l12 12M18 6 6 18',
+ users:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a4 4 0 0 1 0 7m2 4q4 1 4 6',
+ target:'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 8-8m-3 3V4l3-2v3h3l-3 2z',
+ msg:'M5 3h14q3 0 3 3v9q0 3-3 3H9l-6 4V6q0-3 2-3ZM8 9h9m-9 4h6',
+ warn:'M11 4q1-2 2 0l9 16H2ZM12 10v4m0 3v.3',
+ ok:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0m-13 0 3 3 5-6',
+ half:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v10a5 5 0 0 0 0-10',
+ send:'M3 10 21 3l-7 18-3-8zM11 13 21 3',
+ star:'M9 4q0 8-7 8 7 0 7 8 0-8 7-8-7 0-7-8ZM19 2v6m-3-3h6m-3 11v6m-3-3h6',
+ plus:'M12 4v16M4 12h16',copy:'M9 9h12v12H9zM15 6V3H3v12h3',
+};
+const icon=k=>`<svg class="ico" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+const artwork=`<svg class="art" viewBox="0 0 480 132" aria-hidden="true">
+<defs>
+<pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" stroke="#388d81" stroke-width="1.4" fill="none"/></pattern>
+<linearGradient id="rim" x2="1" y2=".8"><stop stop-color="#0b554e"/><stop offset=".42" stop-color="#179683"/><stop offset=".5" stop-color="#d4fe86"/><stop offset=".66" stop-color="#beef68"/><stop offset=".7" stop-color="#0e7369"/></linearGradient>
+<linearGradient id="feather" x2="1" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#93cfc6"/></linearGradient>
+</defs>
+<path d="M0 132Q210 128 340 0H480V132" fill="#7bd3ba" opacity=".32"/>
+<path d="M80 132Q242 122 480 9V132" fill="#45bf9e" opacity=".54"/>
+<path d="M217 132 480 54v78" fill="#13a48a" opacity=".6"/>
+<path d="M231 132 480 54M298 132l182-61M376 87l88 45m-121-34 62 34" fill="none" stroke="white" opacity=".65" stroke-width="2"/>
+<g transform="translate(335 50) rotate(40)">
+<path d="M-25 40Q0 59 0 82Q0 59 25 40M0 77V195" stroke="#084f4e" stroke-width="7" fill="none"/>
+<path d="M0 91v54" stroke="#bff376" stroke-width="4"/><ellipse rx="42" ry="56" fill="#e5ffec" fill-opacity=".44" stroke="#074e49" stroke-width="8"/>
+<ellipse rx="43" ry="57" fill="url(#mesh)" stroke="url(#rim)" stroke-width="5"/>
+</g>
+<g fill="none" stroke="white" stroke-width="2" opacity=".8"><path d="M52 110Q125 102 171 70M118 117Q156 105 181 82M104 86l46-19"/></g>
+<g transform="translate(197 72) rotate(58)">
+<path d="M-13 7-37-54Q-31-64-19-61Q-9-68 0-63Q10-68 19-61Q31-64 37-54L13 7Z" fill="url(#feather)" stroke="#fff" stroke-width="2"/>
+<path d="M-11 5-19-61M0 5V-63M11 5 19-61" stroke="#83bfb4" stroke-width="2"/>
+<path d="M-33-42Q0-51 33-42M-28-33Q0-41 28-33" fill="none" stroke="white" stroke-width="3"/>
+<path d="M-15 5H15A15 16 0 0 1-15 5" fill="url(#feather)"/><rect x="-15" y="0" width="30" height="8" rx="2" fill="#095f57"/>
+</g>
+<path d="M137 23h14m-7-7v14m266 20h13m-6-6v13" stroke="white" stroke-width="3"/><circle cx="251" cy="87" r="4" fill="#edffa5"/></svg>`;
+const rows=s=>s.split('\n').map(line=>line.split('|'));
+const modules=Object.fromEntries(rows(syllabus).map(([id,title,lesson,test])=>[id,{id,title,lesson,test}]));
+const levelKeys=Object.keys(levels), forLevel=l=>Object.values(modules).filter(m=>m.id.startsWith(l));
+const grades=['未掌握需复练','基本成型需巩固','可推进下阶段'];
+const categories=['少儿班','成人班','私教'],types=['少儿班','成人班','1v1私教','1v2私教'];
+const focusPoints=[
+ ['高远球引拍掉肘','侧面观察引拍时肘部是否贴身，拍头是否过早下落。','空挥时在架拍位置停一拍，再接定点慢球，比较前后两组落点。'],
+ ['反手过渡总是被动','观察转身后触球点是否落到身体后方。','分开练转身、抬肘和触球，每组五球，先把球送过网再调整深度。'],
+ ['接发抢不到高点','看对手发球时，拍头是否还在腰部以下。','先举拍再启动，交替练习推腰和放网，记录十球中主动接发的次数。'],
+ ['双打轮转容易漏中路','回看起球转防和下压转攻时，两人是否同时往前冲。','用慢球演练前后站与左右站的切换，每拍喊出中路由谁负责。']
+];
+
+const DATA_KEY='lingdong.coach.data.v1', SYNC_KEY='lingdong.coach.sync.v1', SESSION='lingdong.coach.unlocked.v1';
+const defaults={owner:'Jasen-AI-Code',repo:'lingdong-coach-data',branch:'main',path:'coach_data.json',
+ token:'',mode:'',lastSha:'',lastSyncAt:'',dirty:false,pin:''};
+function sample(){
+ return {
+  version:1,coachName:'我的带课本',updatedAt:'2026-12-30T14:00:00Z',
+  classes:[{id:'cls_sample_01',isSample:true,name:'示例·周六上午少儿启蒙班（可一键清空）',
+   type:'少儿班',level:'S1',totalHours:16,baseUsedHours:2,goal:'建立正手握拍与侧身架拍框架，培养球感',
+   care:'注意：小宇左手持拍；轩轩怕快球需先用慢速球',
+   members:[{name:'乐乐',tag:''},{name:'小宇',tag:'左手持拍'},{name:'轩轩',tag:'怕球需慢球'}],
+   archived:false,createdAt:'2026-12-26'}],
+  logs:[{id:'log_sample_01',isSample:true,classId:'cls_sample_01',date:'2026-12-26',hours:1,
+   modules:['S1-02','S1-03'],customTopic:'',grade:'基本成型需巩固',present:['乐乐','小宇','轩轩'],absent:[],
+   studentNotes:{'小宇':'左手架拍明显变稳'},nextNote:'下节课先复查正反手切握，再开始原地高远球空挥',
+   parentComment:'大家握拍切换更稳了，下一步进入高远球挥拍框架练习。',createdAt:'2026-12-26T11:35:00+08:00'}]
+ };
+}
+const value=id=>$('#'+id).value.trim();
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const now=()=>new Date().toISOString();
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});
+const clock=t=>new Date(t).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hour12:false});
+const uid=prefix=>prefix+'_'+(crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join(''));
+const category=c=>c.type.includes('私教')?'私教':c.type;
+const byDate=(a,b)=>b.date.localeCompare(a.date)||Date.parse(b.createdAt)-Date.parse(a.createdAt);
+const getClass=id=>data.classes.find(c=>c.id===id), getLog=id=>data.logs.find(l=>l.id===id);
+const historyOf=id=>data.logs.filter(l=>l.classId===id).sort(byDate);
+const activeClasses=()=>data.classes.filter(c=>!c.archived);
+const units=h=>Math.round(h*100);
+const sum=logs=>logs.reduce((n,l)=>n+units(l.hours),0)/100;
+const used=c=>(units(c.baseUsedHours)+units(sum(historyOf(c.id))))/100;
+const remaining=c=>(units(c.totalHours)-units(used(c)))/100;
+const urgent=c=>!c.archived&&remaining(c)<=3;
+const topics=l=>[...l.modules.map(id=>modules[id].title),l.customTopic].filter(Boolean).join('、');
+const attendance=l=>'实到 '+l.present.length+'/'+(l.present.length+l.absent.length)+' 人';
+const validHour=(h,min=0)=>Number.isFinite(h)&&h>=min&&Number.isSafeInteger(units(h))&&units(h)/100===h;
+function ensure(ok,message='数据格式有误，请检查 v1 备份、班级和流水。'){
+ if(!ok)throw new Error(message);
+}
+function validate(d){
+ ensure(d?.version===1&&typeof d.coachName==='string'&&typeof d.updatedAt==='string'&&Array.isArray(d.classes)&&Array.isArray(d.logs));
+ const checkFields=(record,allowed)=>{
+  ensure(Object.keys(record).every(key=>allowed.includes(key)),'数据含有 v1 以外的字段，请先核对备份。');
+  ensure(record.isSample===undefined||typeof record.isSample==='boolean');
+ };
+ checkFields(d,['version','coachName','updatedAt','classes','logs']);
+ const ids=new Set(), strings=a=>Array.isArray(a)&&a.every(x=>typeof x==='string');
+ for(const c of d.classes){
+  checkFields(c,['id','isSample','name','type','level','totalHours','baseUsedHours','goal','care','members','archived','createdAt']);
+  ensure(strings([c.id,c.name,c.goal,c.care,c.createdAt])&&c.id&&!ids.has(c.id)&&c.name.trim()&&types.includes(c.type)&&levelKeys.includes(c.level));
+  ensure(validHour(c.totalHours)&&validHour(c.baseUsedHours)&&typeof c.archived==='boolean'&&Array.isArray(c.members));
+  for(const m of c.members)checkFields(m,['name','tag']);
+  ensure(c.members.every(m=>strings([m.name,m.tag])&&m.name.trim())&&new Set(c.members.map(m=>m.name)).size===c.members.length);
+  ids.add(c.id);
+ }
+ const logIds=new Set();
+ for(const l of d.logs){
+  checkFields(l,['id','isSample','classId','date','hours','modules','customTopic','grade','present','absent','studentNotes','nextNote','parentComment','createdAt']);
+  ensure(strings([l.id,l.date,l.createdAt,l.customTopic,l.nextNote,l.parentComment])&&l.id&&!logIds.has(l.id)&&ids.has(l.classId));
+  ensure(/^\d{4}-\d\d-\d\d$/.test(l.date)&&validHour(l.hours,.5)&&grades.includes(l.grade));
+  ensure(strings(l.modules)&&l.modules.every(id=>Object.hasOwn(modules,id))&&strings(l.present)&&strings(l.absent));
+  ensure(l.studentNotes&&typeof l.studentNotes==='object'&&!Array.isArray(l.studentNotes)&&strings(Object.values(l.studentNotes)));
+  logIds.add(l.id);
+ }
+ return d;
+}
+function parseMembers(raw){
+ const members=raw.split(/[,，、\n](?![^()（）\n]*[)）])/).map(x=>x.trim()).filter(Boolean).map(x=>{
+  const match=x.match(/^([^()（）]+?)(?:[（(]([^()（）]*)[）)])?$/);
+  ensure(match&&match[1].trim(),'请按“姓名（标签）”填写花名册');
+  return {name:match[1].trim(),tag:(match[2]||'').trim()};
+ });
+ ensure(members.length,'请至少填写一名学员');
+ ensure(new Set(members.map(m=>m.name)).size===members.length,'姓名重复，请用不同称呼区分学员');
+ return members;
+}
+let data=sample(),sync={...defaults},tab=0,filter='全部',showArchived=false,month=today().slice(0,7),library='S1';
+let draft=null,locked=false,busy='',conflict=false,timer,storedData,storedSync,storagePending=false;
+function persist(next,config){
+ const encoded=JSON.stringify(next),settings=JSON.stringify(config);
+ try{
+  ensure(localStorage.getItem(DATA_KEY)===storedData&&localStorage.getItem(SYNC_KEY)===storedSync,'另一页面已更新，请刷新后再操作');
+  if(encoded!==storedData)localStorage.setItem(DATA_KEY,encoded);
+  try{localStorage.setItem(SYNC_KEY,settings)}
+  catch(e){
+   if(storedData===null)localStorage.removeItem(DATA_KEY);
+   else localStorage.setItem(DATA_KEY,storedData);
+   throw e;
+  }
+ }catch(e){
+  throw new Error(e.message.startsWith('另一页面')?e.message:'无法保存，请检查浏览器存储权限和可用空间');
+ }
+ storedData=encoded;storedSync=settings;data=next;sync=config;
+}
+function change(edit){
+ ensure(busy!=='pull','正在拉取，请稍后再保存');
+ const next=JSON.parse(JSON.stringify(data));
+ edit(next);
+ next.updatedAt=now();
+ persist(validate(next),{...sync,dirty:true});
+ if(sync.mode==='cloud'&&sync.token&&!conflict)void pushToCloud();
+}
+function clearSamples(){
+ change(d=>{
+  const sampleIds=new Set(d.classes.filter(c=>c.isSample).map(c=>c.id));
+  d.classes=d.classes.filter(c=>!c.isSample);
+  d.logs=d.logs.filter(l=>!l.isSample&&!sampleIds.has(l.classId));
+ });
+}
+function updateClass(id,fields){
+ change(d=>{
+  if(id)Object.assign(d.classes.find(c=>c.id===id),fields);
+  else d.classes.unshift({...fields,id:uid('cls'),archived:false,createdAt:today()});
+ });
+}
+function renew(id,h){
+ ensure(validHour(h,.01),'请输入正数续费课时，最多两位小数');
+ updateClass(id,{totalHours:(units(getClass(id).totalHours)+units(h))/100});
+}
+function deleteLog(id){change(d=>{d.logs=d.logs.filter(l=>l.id!==id)})}
+function deleteClass(id){
+ change(d=>{
+  d.classes=d.classes.filter(c=>c.id!==id);
+  d.logs=d.logs.filter(l=>l.classId!==id);
+ });
+}
+function utf8ToBase64(str){
+ const bytes=new TextEncoder().encode(str);
+ let binary='';
+ for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return btoa(binary);
+}
+function base64ToUtf8(b64){
+ const binary=atob(b64.replace(/\s+/g,''));
+ const bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+}
+const repoURL=c=>'https://api.github.com/repos/'+encodeURIComponent(c.owner)+'/'+encodeURIComponent(c.repo);
+const fileURL=c=>repoURL(c)+'/contents/'+c.path.split('/').map(encodeURIComponent).join('/');
+function checkConfig(c){
+ ensure(c.token,'请输入 GitHub 同步令牌');
+ ensure([c.owner,c.repo,...c.path.split('/')].every(s=>s&&s!=='.'&&s!=='..')&&c.branch&&
+  !/[\\/]/.test(c.owner+c.repo)&&!/[\s\\]/.test(c.token),'请检查仓库、分支、文件路径及令牌');
+}
+async function request(c,url,body){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
+ try{
+  const res=await fetch(url,{method:body?'PUT':'GET',cache:'no-store',redirect:'error',credentials:'omit',signal:controller.signal,
+   headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},
+   body:body?JSON.stringify(body):undefined});
+  if(!res.ok){
+   const errors={401:'令牌无效或已过期，请重新输入',403:'没有权限或请求受限，请检查仓库内容读写权限',404:'仓库、分支或文件不存在，或令牌无权访问',409:'云端版本冲突',422:'版本或写入参数有误，请检查分支与权限'};
+   throw Object.assign(new Error(errors[res.status]||'GitHub 请求失败（'+res.status+'）'),{status:res.status});
+  }
+  return await res.json();
+ }catch(e){
+  if(e.status)throw e;
+  throw new Error('网络异常或响应超时，请检查网络后重试');
+ }finally{clearTimeout(timeout)}
+}
+async function checkPrivate(c){
+ const repo=await request(c,repoURL(c));
+ ensure(repo.private===true,'未确认目标仓库为私有，已停止写入。请检查高级仓库设置。');
+}
+const readFile=c=>request(c,fileURL(c)+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now());
+async function writeFile(c,snapshot,sha){
+ const body={message:'sync coach_data.json '+now(),content:utf8ToBase64(JSON.stringify(snapshot,null,2)),branch:c.branch};
+ if(sha)body.sha=sha;
+ const res=await request(c,fileURL(c),body);
+ ensure(res.content?.sha,'GitHub 未返回文件版本，请重新拉取核对');
+ return res.content.sha;
+}
+async function pullFromCloud(c=sync,{initialize=false,background=false}={}){
+ if(busy||locked)return false;
+ const initial=data;
+ busy=background?'refresh':'pull';statusBar();
+ try{
+  checkConfig(c);
+  let file,next,sha;
+  try{file=await readFile(c)}
+  catch(e){
+   if(e.status!==404||!initialize)throw e;
+   await checkPrivate(c);
+   next=sample();
+   sha=await writeFile(c,next,'');
+  }
+  if(!next){
+   ensure(file?.sha&&file.content,'云端文件为空或过大，未覆盖本机数据');
+   sha=file.sha;
+   try{next=validate(JSON.parse(base64ToUtf8(file.content)))}
+   catch{throw new Error('云端 JSON 格式或版本有误，本机数据已保留')}
+  }
+  if(background&&(data!==initial||draft||$('#modal').open||tab!==0||locked))return false;
+  persist(next,{...c,mode:'cloud',lastSha:sha,lastSyncAt:now(),dirty:false});
+  conflict=false;draft=null;
+  closeDialog();
+  if(!background){tab=0;filter='全部'}
+  render();
+  if(!background)toast('已连接私有云，数据已同步');
+  return true;
+ }catch(e){if(!locked)message(e.message);return false}
+ finally{
+  finishRequest();
+  if(background&&sync.dirty&&!conflict)void pushToCloud();
+ }
+}
+// 每次只写一个快照。在途新增的修改沿用刚返回的版本继续写入。
+async function pushToCloud({forceOverwrite=false}={}){
+ if(busy||locked||sync.mode!=='cloud'||!sync.token)return false;
+ if(conflict&&!forceOverwrite){showConflict();return false}
+ busy='push';statusBar();
+ try{
+  checkConfig(sync);
+  if(!sync.dirty)persist(data,{...sync,dirty:true});
+  await checkPrivate(sync);
+  let sha=sync.lastSha;
+  if(forceOverwrite){
+   sha=(await readFile(sync)).sha;
+   ensure(sha,'无法读取最新版本，已保留本机修改');
+  }
+  do{
+   const snapshot=data;
+   sha=await writeFile(sync,snapshot,sha);
+   persist(data,{...sync,lastSha:sha,lastSyncAt:now(),dirty:snapshot!==data});
+   conflict=false;
+  }while(sync.dirty);
+  return true;
+ }catch(e){
+  if([409,422].includes(e.status)){conflict=true;if(!locked)showConflict()}
+  else if(!locked)message(e.message+'。本机记录已保留。');
+  return false;
+ }finally{finishRequest()}
+}
+function finishRequest(){
+ busy='';
+ if(storagePending){
+  storagePending=false;
+  safely(()=>receiveStorage({}));
+ }
+ statusBar();
+}
+
+const btn=(action,label,arg='',cls='',extra='')=>`<button type="button" class="${cls}" data-do="${action}" data-arg="${esc(arg)}" ${extra}>${label}</button>`;
+const field=(label,id,v='',extra='')=>`<label>${label}<input id="${id}" value="${esc(v)}" ${extra}></label>`;
+const area=(label,id,v='',extra='')=>`<label>${label}<textarea rows="2" id="${id}" ${extra}>${esc(v)}</textarea></label>`;
+const option=(id,label,current)=>`<option value="${esc(id)}" ${id===current?'selected':''}>${esc(label)}</option>`;
+const select=(label,id,list,current)=>`<label>${label}<select id="${id}">${list.map(x=>option(x,x,current)).join('')}</select></label>`;
+const submit=label=>`<button type="submit" class="primary full save">${label}</button>`;
+const iconBtn=(action,k,label)=>btn(action,icon(k),'','icon',`aria-label="${label}" title="${label}"`);
+const pill=(label,cls='')=>`<span class="tag ${cls}">${esc(label)}</span>`;
+const empty=msg=>`<div class="box empty">${msg}</div>`;
+const choice=(a,label,k,active)=>btn(a,label,k,active?'on':'',`aria-pressed="${active}"`);
+function toast(text,id=''){
+ if(locked)return;
+ clearTimeout(timer);
+ const t=$('#toast');
+ t.hidden=false;t.innerHTML=esc(text)+(id?btn('report','生成家长反馈卡',id,'soft'):'');
+ timer=setTimeout(()=>t.hidden=true,id?7500:4200);
+}
+function message(text,success=false){
+ const el=$('#modal').open?$('#modalError'):$('#gateError');
+ if(!el)return toast(text);
+ el.className=success?'note':'notice danger';
+ el.hidden=false;el.textContent=text;el.scrollIntoView({block:'nearest'});
+}
+function closeDialog(){
+ const el=$('#modal');
+ el.close();el.innerHTML='';el.className='';
+}
+function dialog(title,content,style=''){
+ const el=$('#modal');
+ $('#toast').hidden=true;
+ el.className=style;
+ el.innerHTML=(title?`<div id="dialogTitle" class="between"><h2>${esc(title)}</h2>${iconBtn('close','close','关闭')}</div>`:'')+
+ `<div class="stack">${content}<div class="notice danger" id="modalError" role="alert" hidden></div></div>`;
+ if(!el.open)el.showModal();
+ el.scrollTop=0;
+}
+function showConflict(){
+ dialog('云端版本冲突',`<div class="notice warn">另一台设备可能已更新数据，或分支拒绝了写入。本机修改仍在，请选择要保留的版本。若反复冲突，请核对分支和写入权限。</div>
+ ${btn('force','以本机为准覆盖云端','','primary')}
+ ${btn('discard','拉取云端最新（放弃本机未同步改动）','','danger')}
+ ${btn('backup','先导出本机 JSON 备份')}`);
+}
+function credentials(){
+ return `<details><summary>高级仓库设置</summary><div class="stack">
+ ${field('仓库所有者','owner',sync.owner)}${field('私有仓库','repo',sync.repo)}
+ ${field('分支','branch',sync.branch)}${field('数据文件路径','path',sync.path)}</div></details>
+ <div><label for="token">GitHub 同步令牌</label>
+ <div class="eye"><input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="${sync.token?'已保存，留空沿用原令牌':'请输入令牌'}">${iconBtn('eye','eye','显示或隐藏令牌')}</div>
+ <small>仅保存在当前设备浏览器，绝不外泄；公开网页代码不含任何密钥</small></div>`;
+}
+function readConfig(){
+ const c={...sync,token:value('token')||sync.token,mode:'cloud'};
+ for(const key of ['owner','repo','branch','path'])c[key]=value(key);
+ checkConfig(c);
+ if(fileURL(c)!==fileURL(sync)||c.branch!==sync.branch){c.lastSha='';c.lastSyncAt=''}
+ return c;
+}
+function gate(){
+ $('#app').innerHTML=`<div class="gate"><div class="box">
+ <div class="banner">${artwork}<h1>领动个人带课本 <span style="display:block">· ${locked?'解锁':'绑定私有云同步'}</span></h1></div>
+ <form class="stack" id="${locked?'unlock':'connect'}">
+ ${locked?field('4 位数字锁屏密码','pin','','type="password" inputmode="numeric" maxlength="4" required autocomplete="off"')+submit('解锁'):
+ credentials()+submit('连接私有云并拉取数据')+btn('local','先用本机模式试用（稍后再绑云同步）','','soft')+
+ '<small>只在自己的设备上使用。请为私有数据仓库单独授权内容读写权限。本机数据与令牌未加密。</small>'}
+ <div id="gateError" class="notice danger" hidden role="alert"></div></form></div></div>`;
+}
+function settings(){
+ dialog('同步与设置',`<div class="note">${sync.mode==='cloud'?'私有云同步':'本机模式'} · ${sync.dirty?'有未同步改动':'无未同步改动'}
+${esc(sync.owner+'/'+sync.repo+' · '+sync.branch+' / '+sync.path)}
+上次同步　${sync.lastSyncAt?new Date(sync.lastSyncAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'}):'暂无'}</div>
+ <div class="row"> <div class="grow">${field('教练显示名','coachName',data.coachName)}</div>${btn('name','保存名称','','soft','style="align-self:end"')}</div>
+ ${credentials()}
+ ${btn('config','保存配置并绑定云同步','','primary')}
+ <div class="two">${btn('pull','立即拉取云端')}${btn('push','立即推送云端')}</div>
+ <small>拉取将替换本机数据。已有本机记录可先备份，再选择推送。更换设备后可手动拉取最新记录。</small>
+ <hr><div class="two">${btn('backup','导出 JSON 备份')}${btn('import','导入 JSON 备份')}</div>
+ <input hidden type="file" id="importFile" accept=".json,application/json">
+ <h3>设置/清除 4 位锁屏码</h3>
+ <div class="row"><input id="newPin" aria-label="新锁屏码" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 位数字">
+ ${btn('pin','设置','','soft')}${btn('unpin','清除')}</div>
+ <small>锁屏码仅防误操作，本机存储未加密。退出会保留本机带课记录。备份不包含令牌和锁屏码。</small>
+ ${btn('exit','清除本机令牌并退出','','danger')}`);
+}
+function statusBar(){
+ const connect=$('#connect button[type="submit"]');
+ if(connect){
+  connect.disabled=!!busy;
+  connect.textContent=busy?'正在连接私有云...':'连接私有云并拉取数据';
+ }
+ const el=$('#status');
+ if(!el)return;
+ const local=sync.mode==='local';
+ el.className=busy?'soft':local?'gray':sync.dirty?'warn':'soft';
+ el.innerHTML=busy?'<span class="spinner"></span>同步中...':local?'本机模式':sync.dirty?'⚠️ 待同步（已存本机，点此重试）':'☁️ 已同步 '+clock(sync.lastSyncAt);
+}
+function start(){
+ storedData=localStorage.getItem(DATA_KEY);storedSync=localStorage.getItem(SYNC_KEY);
+ if(storedData!==null)data=validate(JSON.parse(storedData));
+ if(storedSync!==null)sync={...defaults,...JSON.parse(storedSync)};
+ locked=!!sync.pin&&sessionStorage.getItem(SESSION)!=='yes';
+ render();
+ resumeSync();
+}
+function resumeSync(){
+ if(!locked&&sync.mode==='cloud'&&sync.token){
+  if(conflict)return showConflict();
+  if(sync.dirty)void pushToCloud();
+  else void pullFromCloud(sync,{background:true});
+ }
+}
+function go(i,arg=''){
+ closeDialog();$('#toast').hidden=true;
+ tab=i;draft=null;
+ if(i===1){
+  const c=getClass(arg)||activeClasses()[0];
+  if(c)draft=beginLesson(c);
+ }
+ render();window.scrollTo(0,0);
+}
+function render(){
+ if(locked||!sync.mode||(sync.mode==='cloud'&&!sync.token))return gate();
+ const active=activeClasses(),low=active.filter(urgent).length;
+ const kpi=(i,k,label,count,unit='')=>btn('kpi',`<span>${icon(k)} ${label}</span><strong>${count} <small>${unit}</small></strong>`,i,'kpi'+(i===2&&low?' danger':''));
+ $('#app').innerHTML=`<main class="stack">
+ <div><header class="between"><div class="brand">${logo}<div><b>领动羽球馆 · 个人带课本</b><small>${esc(data.coachName)}</small></div></div>
+ <div class="row">${btn('status','','','','id="status"')}${sync.pin?iconBtn('lock','lock','立即锁定'):''}${iconBtn('settings','gear','设置')}</div></header>
+ <div class="three">${kpi(0,'date','本月已上',sum(monthLogs(today().slice(0,7))),'节')}${kpi(1,'users','在带班级/私教',active.length)}${kpi(2,'warn','剩 ≤ 3 节',low)}</div>
+ <nav class="four">${['我的班级','记一节课','课时台账','大纲速查'].map((label,i)=>choice('tab',icon(['users','racket','file','book'][i])+label,i,tab===i)).join('')}</nav></div>
+ <section id="view" class="stack">${[home,lessonView,ledger,outline][tab]()}</section></main>`;
+ statusBar();
+}
+function reminder(c,last){
+ return `${c.care?`<div class="danger notice">${icon('warn')} ${esc(c.care)}</div>`:''}
+ ${last?`<div><div class="between"><small>上次授课　${esc(last.date)}</small>${pill(last.grade,last.grade===grades[0]?'warn':'')}</div>
+ <h4>${esc(topics(last))}</h4></div>
+ <div class="note"><b>${icon('msg')} 下节提醒</b>　${esc(last.nextNote||'暂无提醒')}</div>`:'<div class="note">首次记课，暂无历史提醒</div>'}`;
+}
+function home(){
+ const samples=[...data.classes,...data.logs].some(x=>x.isSample);
+ const classes=data.classes.filter(c=>(!c.archived||showArchived)&&(filter==='全部'||filter===category(c)||(filter==='⚠️ 剩≤3节'&&urgent(c))));
+ return `${samples?`<div class="note sample"><span>${icon('star')} 当前含体验示例，仅供熟悉操作</span>${btn('clear','一键清空示例，开始录真实学员','','link')}</div>`:''}
+ <div class="between"><h2>我的班级与私教</h2>${btn('new','+ 新建班级/私教','','primary smallBtn')}</div>
+ <div class="filters chips">${['全部',...categories,'⚠️ 剩≤3节'].map(s=>choice('filter',s,s,s===filter)).join('')}</div>
+ <div class="between sub"><span>共 ${classes.length} 个班级 / 私教</span><label><input type="checkbox" id="archived" ${showArchived?'checked':''}>显示已归档</label></div>
+ <div class="grid">${classes.map(c=>`<article class="box card stack">
+ <div class="between"><div class="wrap">${pill(c.level)}${pill(c.type,'gray')}${c.archived?pill('已归档','warn'):''}</div>${pill('剩 '+remaining(c)+' 节','big '+(remaining(c)<=3?'danger':''))}</div>
+ <h3>${esc(c.name)}</h3><div class="between sub"><span>${icon('users')} ${c.members.length} 人</span><span>已消 ${used(c)} / ${c.totalHours} 节</span></div>
+ ${reminder(c,historyOf(c.id)[0])}
+ <div class="three">${c.archived?btn('archive','恢复班级',c.id,'soft'):btn('lesson','记一节课',c.id,'primary')}${btn('report','家长反馈卡',c.id,'soft')}${btn('history','历史 / 管理',c.id)}</div></article>`).join('')||empty('暂无符合条件的班级，可更换筛选或新建档案。')}</div>`;
+}
+function profile(id){
+ const c=getClass(id)||{members:[],totalHours:16,baseUsedHours:0};
+ dialog(id?'编辑档案':'新建班级/私教',`<form id="profile" data-id="${esc(id)}" class="stack">
+ ${field('班级 / 私教名称','className',c.name,'required placeholder="例如 周六上午启蒙班"')}
+ <div class="two">${select('课型','type',types,c.type)}${select('级别','level',levelKeys,c.level)}</div>
+ <div class="two">${field('总购课时','total',c.totalHours,'type="number" min="0" step=".01" required')}${field('已有历史已消','base',c.baseUsedHours,'type="number" min="0" step=".01" required')}</div>
+ ${area('核心目标 · 将展示给家长','goal',c.goal)}${area('伤病 / 禁忌提醒 · 仅自己可见','care',c.care)}
+ ${area('学员花名册 · 用逗号、顿号或换行分隔','members',c.members.map(m=>m.name+(m.tag?'（'+m.tag+'）':'')).join('、'),'required placeholder="乐乐、小宇（左手持拍）、轩轩（怕球需慢球）"')}
+ ${c.isSample?'<div class="notice warn">示例班及其记课会随示例清空。真实学员请另建档案。</div>':''}
+ ${submit('保存档案')}</form>`);
+}
+function showHistory(id){
+ const c=getClass(id);
+ dialog(c.name,`<div class="between"><span>已消 ${used(c)} / ${c.totalHours} 节</span>${pill('剩 '+remaining(c)+' 节',remaining(c)<=3?'danger':'')}</div>
+ <div class="two">${btn('renew','+ 续费课时',id,'primary')}${btn('editClass','编辑档案',id)}${btn('archive',c.archived?'恢复':'归档',id)}${btn('deleteClass','删除班级',id,'danger')}</div>
+ <h3>历次上课记录</h3>
+ ${historyOf(id).map(l=>`<div class="timeline stack"><div class="between"><b>${l.date} · ${l.hours} 节</b>${pill(l.grade)}</div>
+ <div><h4>${esc(topics(l))}</h4>${attendance(l)} · 请假 ${l.absent.length} 人 ${esc(l.absent.join('、'))}</div>
+ ${Object.entries(l.studentNotes).map(([n,t])=>`<p>${esc(n)}　${esc(t)}</p>`).join('')}
+ <p>下节提醒　${esc(l.nextNote||'—')}</p><p>家长简评　${esc(l.parentComment||'—')}</p>
+ <div class="two">${btn('editLog','编辑',l.id,'soft')}${btn('deleteLog','删除',l.id,'danger')}</div></div>`).join('')||empty('暂无上课记录')}`);
+}
+
+function beginLesson(c,l){
+ const names=l?[...l.present,...l.absent]:c.members.map(m=>m.name);
+ return {classId:c.id,id:l?.id||'',level:c.level,modules:[...(l?.modules||[])],grade:l?.grade||grades[1],
+  roll:names.map(name=>({name,tag:c.members.find(m=>m.name===name)?.tag||'',here:!l?.absent.includes(name),
+   note:l&&Object.hasOwn(l.studentNotes,name)?l.studentNotes[name]:''}))};
+}
+function addMember(name,tag){
+ const c=getClass(draft.classId);
+ const [m]=parseMembers(name+(tag?'（'+tag+'）':''));
+ ensure(m.name===name&&m.tag===tag,'请一次填写一位学员，标签单独填写');
+ ensure(!draft.roll.some(x=>x.name===name),'本节已有这位学员');
+ const existing=c.members.find(x=>x.name===name);
+ draft.roll.push({...existing||m,here:true,note:'',added:!existing});
+}
+const countPresent=()=>'实到 '+draft.roll.filter(m=>m.here).length+' / '+draft.roll.length+' 人';
+function person(m,i){
+ return `<div class="item"><div class="between"><b>${esc(m.name)} ${m.tag?pill(m.tag,'gray'):''}</b>
+ <div class="row">${choice('here','到课',i,m.here)}${btn('away','请假',i,m.here?'':'gray',`aria-pressed="${!m.here}"`)}</div></div>
+ <input style="margin-top:8px" aria-label="${esc(m.name)}的个体备注" data-note="${i}" placeholder="选填 · 这位学员今天的表现" value="${esc(m.note)}" ${m.here?'':'disabled'}></div>`;
+}
+function mark(i,here){
+ draft.roll[i].here=here;
+ $('#roll').children[i].outerHTML=person(draft.roll[i],i);
+ $('#count').textContent=countPresent();
+}
+function modulePicker(){
+ const other=draft.modules.filter(id=>!id.startsWith(draft.level));
+ const skill=id=>choice('module',esc(modules[id].title),id,draft.modules.includes(id));
+ return `<div class="tabs">${levelKeys.map(k=>choice('level',k,k,k===draft.level)).join('')}</div>
+ <div class="two modules chips">${forLevel(draft.level).map(m=>skill(m.id)).join('')}</div>
+ ${other.length?'<div class="wrap">跨级已选 '+other.map(skill).join('')+'</div>':''}`;
+}
+const gradeButtons=()=>grades.map(g=>choice('grade',g,g,g===draft.grade)).join('');
+const phrases=['先复查上节动作再加量','放慢节奏分步纠错','下节多练移动衔接与对抗'];
+function lessonView(){
+ if(!draft)return empty('请先新建班级或恢复已归档班级')+btn('new','+ 新建班级/私教','','primary');
+ const c=getClass(draft.classId),l=getLog(draft.id),past=historyOf(c.id).filter(x=>x.id!==draft.id);
+ return `<h2>${l?'编辑已有流水':'快速记一节课'}</h2>
+ <form class="columns" id="lesson"><div class="stack">
+ <div class="box stack"><label>班级 / 私教<select id="classPick" ${l?'disabled':''}>${(l?[c]:activeClasses()).map(x=>option(x.id,x.name,c.id)).join('')}</select></label>
+ ${c.isSample?'<small class="notice warn">示例班的记录会随示例一起清空。</small>':''}
+ <div class="between"><h3>① 本班情况</h3>${btn('history','查看全部历史（'+historyOf(c.id).length+'节）',c.id,'link')}</div>
+ ${reminder(c,past[0])}</div>
+ <div class="box stack"><div class="between"><h3>② 本节学员点名</h3><b id="count">${countPresent()}</b></div>
+ <div class="stack" id="roll">${draft.roll.map(person).join('')}</div>
+ <details><summary>+ 临时加学员</summary><div class="two">${field('姓名','newMember')}${field('标签（选填）','memberTag')}</div>
+ ${btn('addMember','加入花名册并到课','','soft full','style="margin-top:10px"')}<small>保存本节时一并写入班级档案</small></details></div></div>
+ <div class="box stack"><div class="between"><h3>③ 授课内容与提交</h3>${pill('剩 '+remaining(c)+' 节',remaining(c)<=3?'danger':'')}</div>
+ ${field('授课日期','date',l?.date||today(),'type="date" required max="'+today()+'"')}
+ <label for="hours">消耗课时</label><div class="four">${[1,1.5,2].map(n=>choice('hour',n,n,n===(l?.hours??1))).join('')}
+ <input type="number" id="hours" min=".5" step=".01" inputmode="decimal" required value="${l?.hours??1}"></div>
+ <hr><b>今日教学模块 <small>可跨级多选</small></b><div id="picker" class="stack">${modulePicker()}</div>
+ ${field('自定义主题','topic',l?.customTopic,'placeholder="赛前对抗 / 多球测试"')}
+ <b>掌握度</b><div class="three grades" id="grades">${gradeButtons()}</div>
+ ${area('下节课给自己留的提醒','next',l?.nextNote)}
+ <div class="wrap chips">${phrases.map(s=>btn('phrase',s,s,'soft')).join('')}</div>
+ <div><div class="between"><label for="comment">家长版一句话简评 · 选填</label>${btn('generate',icon('star')+' 自动生成','','link')}</div>
+ <textarea id="comment" rows="3">${esc(l?.parentComment)}</textarea></div>
+ ${submit(l?'保存修改':sync.mode==='cloud'?'保存本节记录并同步云端':'保存本节记录')}</div></form>`;
+}
+function commentFor(l){
+ const topic=topics(l);
+ ensure(topic,'请先选择教学模块或填写自定义主题');
+ return '本次练习了'+topic+'，'+['接下来会放慢节奏，分步练习关键动作。','基本动作已初步成型，下节课会继续巩固稳定性。','动作完成得比较稳定，可以逐步加入新的挑战。'][grades.indexOf(l.grade)];
+}
+function saveLesson(fields){
+ const c=getClass(draft.classId),old=getLog(draft.id);
+ ensure(!draft.id||old,'原记录已删除，请重新选择班级');
+ ensure(fields.date&&fields.date<=today(),'请选择今天或之前的日期');
+ ensure(validHour(fields.hours,.5),'消耗课时至少为 0.5 节，最多两位小数');
+ ensure(draft.modules.length||fields.customTopic,'请选择教学模块或填写自定义主题');
+ const available=(units(remaining(c))+units(old?.hours||0))/100;
+ if(fields.hours>available&&!confirm('当前剩余 '+remaining(c)+' 节，记课后将为负数，是否仍要记录？'))return false;
+ const here=draft.roll.filter(m=>m.here);
+ const log={id:old?.id||uid('log'),classId:c.id,...fields,modules:[...draft.modules],grade:draft.grade,
+  present:here.map(m=>m.name),absent:draft.roll.filter(m=>!m.here).map(m=>m.name),
+  studentNotes:Object.fromEntries(here.filter(m=>m.note.trim()).map(m=>[m.name,m.note.trim()])),
+  createdAt:old?.createdAt||now(),...(c.isSample?{isSample:true}:{})};
+ change(d=>{
+  d.classes.find(x=>x.id===c.id).members.push(...draft.roll.filter(m=>m.added).map(({name,tag})=>({name,tag})));
+  if(old)d.logs[d.logs.findIndex(x=>x.id===old.id)]=log;
+  else d.logs.unshift(log);
+ });
+ return true;
+}
+// 反馈只选取家长可见字段，单独构造卡片和复制文本。
+function feedback(id){
+ const c=getClass(id),logs=historyOf(id),skills=forLevel(c.level);
+ const unlocked=skills.filter(m=>logs.find(l=>l.modules.includes(m.id))?.grade===grades[2]).length;
+ const progress=unlocked+' / '+skills.length;
+ const recent=logs.slice(0,4).map(l=>({
+  head:l.date+'　'+attendance(l),
+  lines:[...l.modules.map(k=>modules[k].title+' · '+modules[k].test),...(l.customTopic?['主题 · '+l.customTopic]:[])]
+ }));
+ const title='领动羽球馆 · 阶段学习进度反馈卡',stage=c.level+' '+levels[c.level];
+ const comment=logs[0]?.parentComment||(logs.length&&topics(logs[0])?commentFor(logs[0]):'期待下一次练习！');
+ const goal=c.goal||'巩固本阶段动作，逐步提升稳定性。';
+ const text=[title,c.name+' · '+stage,'本阶段技能解锁 '+progress,'近期练习与过关标准',
+  ...recent.flatMap(x=>[x.head,...x.lines]),'教练简评　'+comment,'下阶段目标　'+goal].join('\n');
+ const html=`<article class="poster"><div class="banner">${artwork}<b>${title}</b><h2>${esc(c.name)}</h2>${stage}</div>
+ <div class="stack"><div class="between"><h4>本阶段技能解锁</h4><b>${progress}</b></div>
+ <div class="track"><i style="width:${unlocked/skills.length*100}%"></i></div>
+ <h4>近期练习与过关标准</h4>${recent.map(x=>`<div><b>${x.head}</b>${x.lines.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`).join('')||'尚未记课'}
+ <div class="note"><b>教练简评</b><p>${esc(comment)}</p></div><div><h4>下阶段目标</h4>${esc(goal)}</div></div></article>`;
+ return {html,text};
+}
+function report(id){
+ dialog('',feedback(id).html+`<small>核对内容后，手机直接截屏卡片即可发家长。</small>
+ ${btn('copyReport',icon('copy')+' 一键复制微信文字版反馈',id,'primary')}${btn('close','关闭')}`,'report');
+}
+const monthLogs=m=>data.logs.filter(l=>l.date.startsWith(m+'-')).sort(byDate);
+function bill(m){
+ const logs=monthLogs(m),total=sum(logs);
+ const split=categories.map(k=>[k,sum(logs.filter(l=>category(getClass(l.classId))===k))]);
+ const text=[`【${m.slice(0,4)}年${m.slice(5)}月 领动羽球馆带课统计】`,`总计：${total} 节　${logs.length} 次`,
+  split.map(([k,n])=>k+' '+n+' 节').join('　'),...logs.map(l=>`${l.date}　${getClass(l.classId).name}　${l.hours} 节`)].join('\n');
+ return {logs,total,split,text};
+}
+function csvCell(v){
+ let s=String(v);
+ if(/^[\s\p{Cf}\p{Cc}]*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(s))s="'"+s;
+ return '"'+s.replaceAll('"','""')+'"';
+}
+function csv(m){
+ const rows=[['日期','班级/私教','课型','消耗课时','模块/主题','实到人数','请假人数'],
+  ...monthLogs(m).map(l=>[l.date,getClass(l.classId).name,getClass(l.classId).type,l.hours,topics(l),l.present.length,l.absent.length])];
+ return '\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+}
+function ledger(){
+ const {logs,total,split}=bill(month);
+ return `<div class="between"><h2>本月课时台账</h2><input style="width:52%;max-width:215px" aria-label="台账月份" type="month" id="month" value="${esc(month)}"></div>
+ <div class="banner total"><b>本月总课时</b><div class="between"><span><strong>${total}</strong> 节</span><b>上课次数　${logs.length} 次</b></div>
+ <div class="three">${split.map(([k,n])=>`<div>${k}<h3>${n} 节</h3></div>`).join('')}</div></div>
+ <div class="row">${btn('copyBill',icon('copy')+' 一键复制微信对账单','','primary grow')}${btn('csv',icon('export')+' 导出 CSV')}</div>
+ ${logs.map(l=>{
+  const c=getClass(l.classId);
+  return `<article class="box stack"><div class="between"><span>${l.date}　${pill(c.type)}</span><b>${l.hours} 节</b></div>
+  <h3>${esc(c.name)}</h3><p>${esc(topics(l))}</p><div class="between"><span>${attendance(l)}</span>${btn('editLog','编辑',l.id,'soft')}</div></article>`;
+ }).join('')||empty('该月暂无上课记录')}`;
+}
+function outline(){
+ const special=library==='私教高频卡点';
+ const cards=special?focusPoints.map(([title,lesson,test],i)=>({id:'私教 0'+(i+1),title,lesson,test})):forLevel(library);
+ return `<h2>教学大纲速查</h2><div class="wrap chips">${[...levelKeys,'私教高频卡点'].map(k=>choice('library',k,k,k===library)).join('')}</div>
+ <h3>${levels[library]||library} · ${cards.length} 项</h3><div class="grid">${cards.map(m=>`<article class="box stack">
+ <div>${pill(m.id)} <b>${m.title}</b></div><p>${m.lesson}</p><div class="note"><b>${special?'拆解练习':'过关标准'}</b><br>${m.test}</div></article>`).join('')}</div>`;
+}
+
+async function copyText(text){
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch{
+  const el=document.createElement('textarea');
+  el.value=text;el.readOnly=true;el.style.cssText='position:fixed;left:0;top:0;opacity:0';
+  ($('#modal').open?$('#modal'):document.body).append(el);
+  try{el.focus();el.select();el.setSelectionRange(0,text.length);ok=document.execCommand('copy')}catch{}
+  el.remove();
+ }
+ if(!ok)dialog('请长按全选复制',area('未能自动复制，下方文字可手动复制','manual',text,'readonly style="height:45vh"')+btn('close','关闭'));
+ else message('已复制，可直接粘贴到微信',true);
+}
+function download(filename,content,type){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=filename;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function restoreBackup(imported){
+ validate(imported);
+ change(d=>{for(const key of ['version','coachName','classes','logs'])d[key]=imported[key]});
+}
+function idle(){ensure(!busy,'正在同步，请稍后再操作')}
+function bindPull(initialize=true){
+ idle();
+ const c=readConfig();
+ if((sync.dirty||sync.mode==='cloud'||data.classes.some(x=>!x.isSample))&&
+   !confirm('拉取会用云端数据替换本机记录，未同步改动将丢失。是否继续？'))return;
+ return pullFromCloud(c,{initialize});
+}
+function handleClick(a,k,el){
+ switch(a){
+  case 'close':return closeDialog();
+  case 'eye':{
+   const t=$('#token');t.type=t.type==='password'?'text':'password';
+   el.innerHTML=icon(t.type==='password'?'eye':'hide');return;
+  }
+  case 'local':idle();persist(data,{...sync,mode:'local'});return render();
+  case 'settings':return settings();
+  case 'status':if(!busy)return sync.mode==='cloud'&&sync.dirty?pushToCloud():settings();return;
+  case 'name':{
+   const name=value('coachName');ensure(name,'请填写教练显示名');
+   change(d=>d.coachName=name);closeDialog();go(0);return toast('已保存名称');
+  }
+  case 'pin':case 'unpin':{
+   idle();const pin=a==='pin'?value('newPin'):'';
+   ensure(a==='unpin'||/^\d{4}$/.test(pin),'锁屏码应为 4 位数字');
+   persist(data,{...sync,pin});sessionStorage.setItem(SESSION,'yes');
+   go(0);return toast(pin?'锁屏码已设置':'锁屏码已清除');
+  }
+  case 'lock':sessionStorage.removeItem(SESSION);locked=true;draft=null;closeDialog();$('#toast').hidden=true;return render();
+  case 'exit':
+   idle();if(!confirm('清除令牌并退出？本机数据会保留。'))return;
+   persist(data,{...sync,mode:'',token:''});sessionStorage.removeItem(SESSION);
+   locked=!!sync.pin;conflict=false;return go(0);
+  case 'config':return bindPull();
+  case 'pull':return bindPull(false);
+  case 'push':{
+   idle();const c=readConfig();
+   if(!c.lastSha&&!confirm('将本机记录推送到所填的私有仓库？若文件已存在，会提示你选择版本。'))return;
+   persist(data,{...c,dirty:true});closeDialog();return pushToCloud();
+  }
+  case 'force':idle();closeDialog();return pushToCloud({forceOverwrite:true});
+  case 'discard':idle();if(confirm('确定放弃本机未同步改动？'))return pullFromCloud();return;
+  case 'backup':return download('带课本-'+today()+'.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');
+  case 'import':idle();return $('#importFile').click();
+  case 'tab':if(tab!==+k)go(+k);return;
+  case 'kpi':
+   filter=+k===2?'⚠️ 剩≤3节':'全部';showArchived=false;month=today().slice(0,7);return go(+k===0?2:0);
+  case 'filter':filter=k;return render();
+  case 'clear':
+   if(confirm('确定清空全部示例班级及示例流水？在示例班内新增的记录也会清空。')){
+    clearSamples();render();toast('已清空示例');
+   }return;
+  case 'new':return profile('');
+  case 'editClass':return profile(k);
+  case 'history':return showHistory(k);
+  case 'archive':updateClass(k,{archived:!getClass(k).archived});return go(0);
+  case 'deleteClass':
+   if(confirm('确定删除“'+getClass(k).name+'”及其全部流水？课时台账也会更新，此操作无法撤销。')){
+    deleteClass(k);go(0);
+   }return;
+  case 'renew':return dialog('续费课时',`<form class="stack" id="renew" data-id="${esc(k)}">${field('增加节数','more',10,'type="number" step=".01" min=".01" required')}${submit('确认续费')}</form>`);
+  case 'deleteLog':
+   if(confirm('确定删除这条上课记录？将恢复对应的剩余课时。')){
+    const id=getLog(k).classId;deleteLog(k);
+    if(draft?.id===k)go(0);else render();
+    showHistory(id);
+   }return;
+  case 'editLog':{
+   const l=getLog(k);draft=beginLesson(getClass(l.classId),l);closeDialog();tab=1;render();window.scrollTo(0,0);return;
+  }
+  case 'lesson':return go(1,k);
+  case 'here':case 'away':return mark(+k,a==='here');
+  case 'addMember':
+   addMember(value('newMember'),value('memberTag'));
+   $('#roll').insertAdjacentHTML('beforeend',person(draft.roll.at(-1),draft.roll.length-1));
+   $('#count').textContent=countPresent();$('#newMember').value=$('#memberTag').value='';return;
+  case 'hour':$('#hours').value=k;return updateHours();
+  case 'level':draft.level=k;$('#picker').innerHTML=modulePicker();return;
+  case 'module':
+   draft.modules=draft.modules.includes(k)?draft.modules.filter(id=>id!==k):[...draft.modules,k];
+   $('#picker').innerHTML=modulePicker();return;
+  case 'grade':draft.grade=k;$('#grades').innerHTML=gradeButtons();return;
+  case 'phrase':$('#next').value=[$('#next').value,k].filter(Boolean).join('，');return;
+  case 'generate':$('#comment').value=commentFor({...draft,customTopic:value('topic')});return;
+  case 'library':library=k;return render();
+  case 'report':return report(k);
+  case 'copyReport':return copyText(feedback(k).text);
+  case 'copyBill':return copyText(bill(month).text);
+  case 'csv':return download('带课统计-'+month+'.csv',csv(month),'text/csv;charset=utf-8');
+ }
+}
+function updateHours(){
+ document.querySelectorAll('[data-do="hour"]').forEach(b=>{
+  const selected=+b.dataset.arg===+value('hours');
+  b.classList.toggle('on',selected);b.setAttribute('aria-pressed',selected);
+ });
+}
+function handleSubmit(form){
+ const id=form.dataset.id;
+ switch(form.id){
+  case 'unlock':
+   ensure(value('pin')===sync.pin,'锁屏码不正确，请重试');
+   sessionStorage.setItem(SESSION,'yes');locked=false;render();
+   resumeSync();
+   return;
+  case 'connect':return bindPull();
+  case 'profile':
+   ensure(value('className'),'请填写班级名称');
+   updateClass(id,{name:value('className'),type:value('type'),level:value('level'),totalHours:+value('total'),
+    baseUsedHours:+value('base'),goal:value('goal'),care:value('care'),members:parseMembers(value('members'))});
+   filter='全部';go(0);return toast('已保存档案');
+  case 'renew':renew(id,+value('more'));go(0);return showHistory(id);
+  case 'lesson':{
+   const classId=draft.classId;
+   if(saveLesson({date:value('date'),hours:+value('hours'),customTopic:value('topic'),nextNote:value('next'),parentComment:value('comment')})){
+    filter='全部';go(0);toast('已保存！',classId);
+   }return;
+  }
+ }
+}
+async function safely(fn){try{await fn()}catch(e){message(e.message)}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-do]');
+ if(b)safely(()=>handleClick(b.dataset.do,b.dataset.arg,b));
+});
+document.addEventListener('submit',e=>{e.preventDefault();safely(()=>handleSubmit(e.target))});
+document.addEventListener('input',({target:t})=>{
+ if(t.dataset.note!==undefined)draft.roll[t.dataset.note].note=t.value;
+ if(t.id==='hours')updateHours();
+});
+document.addEventListener('change',({target:t})=>safely(async()=>{
+ if(t.id==='archived'){showArchived=t.checked;render()}
+ if(t.id==='classPick')go(1,t.value);
+ if(t.id==='month'&&t.value){month=t.value;render()}
+ if(t.id==='importFile'&&t.files[0]){
+  const file=t.files[0];t.value='';
+  let imported;
+  try{imported=validate(JSON.parse(await file.text()))}catch{throw new Error('备份无法读取，请检查 JSON 格式与数据版本')}
+  if(locked||!$('#modal').open||!confirm('用备份替换本机全部记录？云同步模式下也将更新私有云。'))return;
+  restoreBackup(imported);
+  go(0);toast('备份已导入');
+ }
+}));
+$('#modal').addEventListener('cancel',e=>{e.preventDefault();closeDialog()});
+window.addEventListener('online',()=>{if(sync.dirty&&!conflict)void pushToCloud()});
+// 其他标签页写入后仅接收本机快照，不再次发起网络同步。
+function receiveStorage(e){
+ if(e.key&&e.key!==SYNC_KEY&&e.key!==DATA_KEY)return;
+ if(busy){storagePending=true;return}
+ const raw=localStorage.getItem(DATA_KEY),settings=localStorage.getItem(SYNC_KEY);
+ if(raw===storedData&&settings===storedSync)return;
+ if(!raw||!settings){location.reload();return}
+ const next=validate(JSON.parse(raw)),config={...defaults,...JSON.parse(settings)};
+ const changed=raw!==storedData||config.mode!==sync.mode||config.pin!==sync.pin||config.token!==sync.token;
+ if(config.pin!==sync.pin)sessionStorage.removeItem(SESSION);
+ storedData=raw;storedSync=settings;data=next;sync=config;
+ locked=!!sync.pin&&sessionStorage.getItem(SESSION)!=='yes';
+ if(!sync.dirty)conflict=false;
+ if(changed){
+  closeDialog();$('#toast').hidden=true;draft=null;tab=0;render();
+  if(!locked&&sync.mode)toast('已载入另一页面保存的记录');
+ }else statusBar();
+}
+window.addEventListener('storage',e=>safely(()=>receiveStorage(e)));
+try{start()}catch{
+ $('#app').innerHTML=empty('无法读取本机记录，请检查浏览器存储权限和数据格式。原数据未覆盖。');
+}
+</script>
+</body>
+</html>
