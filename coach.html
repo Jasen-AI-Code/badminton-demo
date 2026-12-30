@@ -21,6 +21,7 @@ button:hover{border-color:var(--g)}
 .primary,.on{background:var(--g);border-color:var(--g);color:white}
 .primary:hover,.on:hover{background:#0a655e}
 .soft,.tag,.note{color:var(--g);background:var(--pale);border-color:transparent}
+.adult{color:#1d4ed8;background:#eff6ff;border-color:transparent}
 .danger{color:#b83232;background:#fef2f2;border:1px solid #fecaca}
 .warn{color:#985400;background:#fff6e5;border-color:#ffdd9b}
 .muted,small,.sub{color:var(--muted)}
@@ -94,11 +95,15 @@ nav button{border:0;font-size:15px}
 .card .three,.grades{gap:6px}
 .three button{padding:10px 4px}
 .card .three{margin-top:auto}
+.actions-private{display:grid;grid-template-columns:1.35fr 1fr;gap:6px;margin-top:auto}
+.roster{display:flex;flex-wrap:wrap;gap:5px;margin-top:-5px}
+.roster .tag{border-radius:20px;font-weight:500;max-width:100%}
 .track{height:8px;background:#e8eef1;border-radius:10px;overflow:hidden}
 .track i{display:block;height:100%;background:var(--mint);border-radius:10px}
 .item{padding-top:13px;border-top:1px solid var(--line)}
 .timeline{border-left:3px solid #abe6d2;padding:0 0 14px 13px}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wrap.chips button{white-space:nowrap;flex:none}
+button[data-do="generate"]{flex:none}
 .modules button{text-align:left;justify-content:flex-start;padding:9px 8px;font-size:13px}
 .grades button{height:100%;min-height:60px;font-size:13px}
 #toast{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:20;background:#15273a;color:white;border-radius:14px;max-width:93%;width:max-content;padding:12px 16px;box-shadow:0 6px 22px #0002}
@@ -248,8 +253,11 @@ const artwork=`<svg class="art" viewBox="0 0 480 132" aria-hidden="true">
 const rows=s=>s.split('\n').map(line=>line.split('|'));
 const modules=Object.fromEntries(rows(syllabus).map(([id,title,lesson,test])=>[id,{id,title,lesson,test}]));
 const levelKeys=Object.keys(levels), forLevel=l=>Object.values(modules).filter(m=>m.id.startsWith(l));
+const levelName=k=>levels[k]||k;
+const levelFull=k=>levels[k]?levels[k]+' ('+k+')':k;
+const levelClass=k=>k.startsWith('A')?'adult':'';
 const grades=['未掌握需复练','基本成型需巩固','可推进下阶段'];
-const categories=['少儿班','成人班','私教'],types=['少儿班','成人班','1v1私教','1v2私教'];
+const categories=['少儿班','成人班','私教'],types=['少儿班','成人班','1v1私教','1v2私教','1v3私教'];
 const focusPoints=[
  ['高远球引拍掉肘','侧面观察引拍时肘部是否贴身，拍头是否过早下落。','空挥时在架拍位置停一拍，再接定点慢球，比较前后两组落点。'],
  ['反手过渡总是被动','观察转身后触球点是否落到身体后方。','分开练转身、抬肘和触球，每组五球，先把球送过网再调整深度。'],
@@ -280,7 +288,11 @@ const now=()=>new Date().toISOString();
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});
 const clock=t=>new Date(t).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hour12:false});
 const uid=prefix=>prefix+'_'+(crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join(''));
-const category=c=>c.type.includes('私教')?'私教':c.type;
+const isPrivate=c=>c.type.includes('私教');
+const isKids=c=>c.type==='少儿班';
+const isAdultGroup=c=>c.type==='成人班';
+const category=c=>isPrivate(c)?'私教':c.type;
+const cardLabel=c=>isKids(c)?'家长反馈卡':isAdultGroup(c)?'学习进度卡':'';
 const byDate=(a,b)=>b.date.localeCompare(a.date)||Date.parse(b.createdAt)-Date.parse(a.createdAt);
 const getClass=id=>data.classes.find(c=>c.id===id), getLog=id=>data.logs.find(l=>l.id===id);
 const historyOf=id=>data.logs.filter(l=>l.classId===id).sort(byDate);
@@ -504,7 +516,7 @@ const btn=(action,label,arg='',cls='',extra='')=>`<button type="button" class="$
 const field=(label,id,v='',extra='')=>`<label>${label}<input id="${id}" value="${esc(v)}" ${extra}></label>`;
 const area=(label,id,v='',extra='')=>`<label>${label}<textarea rows="2" id="${id}" ${extra}>${esc(v)}</textarea></label>`;
 const option=(id,label,current)=>`<option value="${esc(id)}" ${id===current?'selected':''}>${esc(label)}</option>`;
-const select=(label,id,list,current)=>`<label>${label}<select id="${id}">${list.map(x=>option(x,x,current)).join('')}</select></label>`;
+const select=(label,id,list,current,display=x=>x)=>`<label>${label}<select id="${id}">${list.map(x=>option(x,display(x),current)).join('')}</select></label>`;
 const submit=label=>`<button type="submit" class="primary full save">${label}</button>`;
 const iconBtn=(action,k,label)=>btn(action,icon(k),'','icon',`aria-label="${label}" title="${label}"`);
 const pill=(label,cls='')=>`<span class="tag ${cls}">${esc(label)}</span>`;
@@ -513,9 +525,9 @@ const choice=(a,label,k,active)=>btn(a,label,k,active?'on':'',`aria-pressed="${a
 function toast(text,id=''){
  if(locked)return;
  clearTimeout(timer);
- const t=$('#toast');
- t.hidden=false;t.innerHTML=esc(text)+(id?btn('report','生成家长反馈卡',id,'soft'):'');
- timer=setTimeout(()=>t.hidden=true,id?7500:4200);
+ const t=$('#toast'),label=id&&cardLabel(getClass(id));
+ t.hidden=false;t.innerHTML=esc(text)+(label?btn('report','生成'+label,id,'soft'):'');
+ timer=setTimeout(()=>t.hidden=true,label?7500:4200);
 }
 function message(text,success=false){
  const el=$('#modal').open?$('#modalError'):$('#gateError');
@@ -637,6 +649,12 @@ function reminder(c,last){
  <h4>${esc(topics(last))}</h4></div>
  <div class="note"><b>${icon('msg')} 下节提醒</b>　${esc(last.nextNote||'暂无提醒')}</div>`:'<div class="note">首次记课，暂无历史提醒</div>'}`;
 }
+function roster(members){
+ if(!members.length)return '';
+ const tags=members.slice(0,6).map(m=>pill(m.name+(m.tag?' · '+m.tag:''),'gray'));
+ if(members.length>6)tags.push(pill('+'+(members.length-6)+' 人','gray'));
+ return `<div class="roster">${tags.join('')}</div>`;
+}
 function home(){
  const samples=[...data.classes,...data.logs].some(x=>x.isSample);
  const classes=data.classes.filter(c=>(!c.archived||showArchived)&&(filter==='全部'||filter===category(c)||(filter==='⚠️ 剩≤3节'&&urgent(c))));
@@ -645,21 +663,31 @@ function home(){
  <div class="filters chips">${['全部',...categories,'⚠️ 剩≤3节'].map(s=>choice('filter',s,s,s===filter)).join('')}</div>
  <div class="between sub"><span>共 ${classes.length} 个班级 / 私教</span><label><input type="checkbox" id="archived" ${showArchived?'checked':''}>显示已归档</label></div>
  <div class="grid">${classes.map(c=>`<article class="box card stack">
- <div class="between"><div class="wrap">${pill(c.level)}${pill(c.type,'gray')}${c.archived?pill('已归档','warn'):''}</div>${pill('剩 '+remaining(c)+' 节','big '+(remaining(c)<=3?'danger':''))}</div>
+ <div class="between"><div class="wrap">${pill(levelFull(c.level),levelClass(c.level))}${pill(c.type,'gray')}${c.archived?pill('已归档','warn'):''}</div>${pill('剩 '+remaining(c)+' 节','big '+(remaining(c)<=3?'danger':''))}</div>
  <h3>${esc(c.name)}</h3><div class="between sub"><span>${icon('users')} ${c.members.length} 人</span><span>已消 ${used(c)} / ${c.totalHours} 节</span></div>
+ ${roster(c.members)}
  ${reminder(c,historyOf(c.id)[0])}
- <div class="three">${c.archived?btn('archive','恢复班级',c.id,'soft'):btn('lesson','记一节课',c.id,'primary')}${btn('report','家长反馈卡',c.id,'soft')}${btn('history','历史 / 管理',c.id)}</div></article>`).join('')||empty('暂无符合条件的班级，可更换筛选或新建档案。')}</div>`;
+ <div class="${isPrivate(c)?'actions-private':'three'}">
+ ${c.archived?btn('archive','恢复班级',c.id,'soft'):btn('lesson','记一节课',c.id,'primary')}
+ ${isPrivate(c)?'':btn('report',cardLabel(c),c.id,'soft')}
+ ${btn('history','历史 / 管理',c.id)}</div></article>`).join('')||empty('暂无符合条件的班级，可更换筛选或新建档案。')}</div>`;
+}
+function profileHints(type){
+ const c={type};
+ $('#goalLabel').textContent=isPrivate(c)?'核心目标 / 专项卡点 · 仅自己可见':'核心目标 · 可展示在'+cardLabel(c);
+ $('#className').placeholder=isKids(c)?'例如 周六上午少儿启蒙班':isAdultGroup(c)?'例如 周三晚成人基础班':'例如 私教·张先生（1v1）或 王/李/赵（1v3）';
 }
 function profile(id){
- const c=getClass(id)||{members:[],totalHours:16,baseUsedHours:0};
+ const c=getClass(id)||{type:types[0],members:[],totalHours:16,baseUsedHours:0};
  dialog(id?'编辑档案':'新建班级/私教',`<form id="profile" data-id="${esc(id)}" class="stack">
- ${field('班级 / 私教名称','className',c.name,'required placeholder="例如 周六上午启蒙班"')}
- <div class="two">${select('课型','type',types,c.type)}${select('级别','level',levelKeys,c.level)}</div>
+ ${field('班级 / 私教名称','className',c.name,'required')}
+ <div class="two">${select('课型','type',types,c.type)}${select('级别','level',levelKeys,c.level,levelFull)}</div>
  <div class="two">${field('总购课时','total',c.totalHours,'type="number" min="0" step=".01" required')}${field('已有历史已消','base',c.baseUsedHours,'type="number" min="0" step=".01" required')}</div>
- ${area('核心目标 · 将展示给家长','goal',c.goal)}${area('伤病 / 禁忌提醒 · 仅自己可见','care',c.care)}
+ ${area('<span id="goalLabel"></span>','goal',c.goal)}${area('伤病 / 禁忌提醒 · 仅自己可见，绝不对外展示','care',c.care)}
  ${area('学员花名册 · 用逗号、顿号或换行分隔','members',c.members.map(m=>m.name+(m.tag?'（'+m.tag+'）':'')).join('、'),'required placeholder="乐乐、小宇（左手持拍）、轩轩（怕球需慢球）"')}
  ${c.isSample?'<div class="notice warn">示例班及其记课会随示例清空。真实学员请另建档案。</div>':''}
  ${submit('保存档案')}</form>`);
+ profileHints(c.type);
 }
 function showHistory(id){
  const c=getClass(id);
@@ -667,9 +695,10 @@ function showHistory(id){
  <div class="two">${btn('renew','+ 续费课时',id,'primary')}${btn('editClass','编辑档案',id)}${btn('archive',c.archived?'恢复':'归档',id)}${btn('deleteClass','删除班级',id,'danger')}</div>
  <h3>历次上课记录</h3>
  ${historyOf(id).map(l=>`<div class="timeline stack"><div class="between"><b>${l.date} · ${l.hours} 节</b>${pill(l.grade)}</div>
- <div><h4>${esc(topics(l))}</h4>${attendance(l)} · 请假 ${l.absent.length} 人 ${esc(l.absent.join('、'))}</div>
+ <div><h4>${esc(topics(l))}</h4>${attendance(l)}${l.absent.length?` · 请假 ${l.absent.length} 人（${esc(l.absent.join('、'))}）`:''}</div>
  ${Object.entries(l.studentNotes).map(([n,t])=>`<p>${esc(n)}　${esc(t)}</p>`).join('')}
- <p>下节提醒　${esc(l.nextNote||'—')}</p><p>家长简评　${esc(l.parentComment||'—')}</p>
+ <p>下节提醒　${esc(l.nextNote||'—')}</p>
+ ${isPrivate(c)?'':`<p>${isKids(c)?'家长简评':'课后简评'}　${esc(l.parentComment||'—')}</p>`}
  <div class="two">${btn('editLog','编辑',l.id,'soft')}${btn('deleteLog','删除',l.id,'danger')}</div></div>`).join('')||empty('暂无上课记录')}`);
 }
 
@@ -690,8 +719,8 @@ function addMember(name,tag){
 const countPresent=()=>'实到 '+draft.roll.filter(m=>m.here).length+' / '+draft.roll.length+' 人';
 function person(m,i){
  return `<div class="item"><div class="between"><b>${esc(m.name)} ${m.tag?pill(m.tag,'gray'):''}</b>
- <div class="row">${choice('here','到课',i,m.here)}${btn('away','请假',i,m.here?'':'gray',`aria-pressed="${!m.here}"`)}</div></div>
- <input style="margin-top:8px" aria-label="${esc(m.name)}的个体备注" data-note="${i}" placeholder="选填 · 这位学员今天的表现" value="${esc(m.note)}" ${m.here?'':'disabled'}></div>`;
+ <div class="row">${choice('here','到课',i,m.here)}${btn('away','请假',i,m.here?'':'warn',`aria-pressed="${!m.here}"`)}</div></div>
+ <input style="margin-top:8px" aria-label="${esc(m.name)}的个体备注" data-note="${i}" placeholder="${m.here?'选填 · 这位学员今天的表现':'已请假'}" value="${m.here?esc(m.note):''}" ${m.here?'':'disabled'}></div>`;
 }
 function mark(i,here){
  draft.roll[i].here=here;
@@ -701,7 +730,7 @@ function mark(i,here){
 function modulePicker(){
  const other=draft.modules.filter(id=>!id.startsWith(draft.level));
  const skill=id=>choice('module',esc(modules[id].title),id,draft.modules.includes(id));
- return `<div class="tabs">${levelKeys.map(k=>choice('level',k,k,k===draft.level)).join('')}</div>
+ return `<div class="wrap chips">${levelKeys.map(k=>choice('level',levelName(k),k,k===draft.level)).join('')}</div>
  <div class="two modules chips">${forLevel(draft.level).map(m=>skill(m.id)).join('')}</div>
  ${other.length?'<div class="wrap">跨级已选 '+other.map(skill).join('')+'</div>':''}`;
 }
@@ -729,8 +758,8 @@ function lessonView(){
  <b>掌握度</b><div class="three grades" id="grades">${gradeButtons()}</div>
  ${area('下节课给自己留的提醒','next',l?.nextNote)}
  <div class="wrap chips">${phrases.map(s=>btn('phrase',s,s,'soft')).join('')}</div>
- <div><div class="between"><label for="comment">家长版一句话简评 · 选填</label>${btn('generate',icon('star')+' 自动生成','','link')}</div>
- <textarea id="comment" rows="3">${esc(l?.parentComment)}</textarea></div>
+ ${isPrivate(c)?'':`<div><div class="between"><label for="comment">${isKids(c)?'家长版一句话简评 · 选填':'课后简评 · 选填（用于学习进度卡）'}</label>${btn('generate',icon('star')+' 自动生成','','link')}</div>
+ <textarea id="comment" rows="3">${esc(l?.parentComment)}</textarea></div>`}
  ${submit(l?'保存修改':sync.mode==='cloud'?'保存本节记录并同步云端':'保存本节记录')}</div></form>`;
 }
 function commentFor(l){
@@ -747,7 +776,8 @@ function saveLesson(fields){
  const available=(units(remaining(c))+units(old?.hours||0))/100;
  if(fields.hours>available&&!confirm('当前剩余 '+remaining(c)+' 节，记课后将为负数，是否仍要记录？'))return false;
  const here=draft.roll.filter(m=>m.here);
- const log={id:old?.id||uid('log'),classId:c.id,...fields,modules:[...draft.modules],grade:draft.grade,
+ const log={id:old?.id||uid('log'),classId:c.id,...fields,parentComment:isPrivate(c)?'':fields.parentComment,
+  modules:[...draft.modules],grade:draft.grade,
   present:here.map(m=>m.name),absent:draft.roll.filter(m=>!m.here).map(m=>m.name),
   studentNotes:Object.fromEntries(here.filter(m=>m.note.trim()).map(m=>[m.name,m.note.trim()])),
   createdAt:old?.createdAt||now(),...(c.isSample?{isSample:true}:{})};
@@ -758,30 +788,38 @@ function saveLesson(fields){
  });
  return true;
 }
-// 反馈只选取家长可见字段，单独构造卡片和复制文本。
+// 卡片和复制文本共用对外字段。私教小结不读取档案目标和旧简评。
 function feedback(id){
  const c=getClass(id),logs=historyOf(id),skills=forLevel(c.level);
  const unlocked=skills.filter(m=>logs.find(l=>l.modules.includes(m.id))?.grade===grades[2]).length;
  const progress=unlocked+' / '+skills.length;
+ // 旧档案可能沿用少儿班话术，仅在对外展示时略去不适用的内容。
+ const suitable=s=>isKids(c)||!s.includes('家长');
+ const name=suitable(c.name)?c.name:c.type;
  const recent=logs.slice(0,4).map(l=>({
   head:l.date+'　'+attendance(l),
-  lines:[...l.modules.map(k=>modules[k].title+' · '+modules[k].test),...(l.customTopic?['主题 · '+l.customTopic]:[])]
+  lines:[...l.modules.map(k=>modules[k].title+' · '+modules[k].test),...(l.customTopic&&suitable(l.customTopic)?['主题 · '+l.customTopic]:[])]
  }));
- const title='领动羽球馆 · 阶段学习进度反馈卡',stage=c.level+' '+levels[c.level];
- const comment=logs[0]?.parentComment||(logs.length&&topics(logs[0])?commentFor(logs[0]):'期待下一次练习！');
- const goal=c.goal||'巩固本阶段动作，逐步提升稳定性。';
- const text=[title,c.name+' · '+stage,'本阶段技能解锁 '+progress,'近期练习与过关标准',
-  ...recent.flatMap(x=>[x.head,...x.lines]),'教练简评　'+comment,'下阶段目标　'+goal].join('\n');
- const html=`<article class="poster"><div class="banner">${artwork}<b>${title}</b><h2>${esc(c.name)}</h2>${stage}</div>
+ const title='领动羽球馆 · '+(isKids(c)?'阶段学习进度反馈卡':isAdultGroup(c)?'阶段学习进度卡':'训练进度小结');
+ const stage=levelFull(c.level);
+ const summary=isPrivate(c)?[]:[
+  ['教练简评',logs[0]?.parentComment||(logs.length&&topics(logs[0])?commentFor(logs[0]):'期待下一次练习！')],
+  ['下阶段目标',c.goal||'巩固本阶段动作，逐步提升稳定性。']
+ ].filter(([,content])=>suitable(content));
+ const text=[title,name+' · '+stage,'本阶段技能解锁 '+progress,'近期练习与过关标准',
+  ...recent.flatMap(x=>[x.head,...x.lines]),...summary.map(row=>row.join('　'))].join('\n');
+ const html=`<article class="poster"><div class="banner">${artwork}<b>${title}</b><h2>${esc(name)}</h2>${stage}</div>
  <div class="stack"><div class="between"><h4>本阶段技能解锁</h4><b>${progress}</b></div>
  <div class="track"><i style="width:${unlocked/skills.length*100}%"></i></div>
  <h4>近期练习与过关标准</h4>${recent.map(x=>`<div><b>${x.head}</b>${x.lines.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`).join('')||'尚未记课'}
- <div class="note"><b>教练简评</b><p>${esc(comment)}</p></div><div><h4>下阶段目标</h4>${esc(goal)}</div></div></article>`;
+ ${summary.map(([label,content])=>`<div${label==='教练简评'?' class="note"':''}><h4>${label}</h4><p>${esc(content)}</p></div>`).join('')}</div></article>`;
  return {html,text};
 }
 function report(id){
- dialog('',feedback(id).html+`<small>核对内容后，手机直接截屏卡片即可发家长。</small>
- ${btn('copyReport',icon('copy')+' 一键复制微信文字版反馈',id,'primary')}${btn('close','关闭')}`,'report');
+ const c=getClass(id);
+ const tip=isPrivate(c)?'仅供自己回顾训练进度。':`核对内容后，手机直接截屏卡片即可发${isKids(c)?'家长':'学员'}。`;
+ dialog('',feedback(id).html+`<small>${tip}</small>
+ ${isPrivate(c)?'':btn('copyReport',icon('copy')+' 一键复制微信文字版反馈',id,'primary')}${btn('close','关闭')}`,'report');
 }
 const monthLogs=m=>data.logs.filter(l=>l.date.startsWith(m+'-')).sort(byDate);
 function bill(m){
@@ -816,8 +854,8 @@ function ledger(){
 function outline(){
  const special=library==='私教高频卡点';
  const cards=special?focusPoints.map(([title,lesson,test],i)=>({id:'私教 0'+(i+1),title,lesson,test})):forLevel(library);
- return `<h2>教学大纲速查</h2><div class="wrap chips">${[...levelKeys,'私教高频卡点'].map(k=>choice('library',k,k,k===library)).join('')}</div>
- <h3>${levels[library]||library} · ${cards.length} 项</h3><div class="grid">${cards.map(m=>`<article class="box stack">
+ return `<h2>教学大纲速查</h2><div class="wrap chips">${[...levelKeys,'私教高频卡点'].map(k=>choice('library',levelFull(k),k,k===library)).join('')}</div>
+ <h3>${levelName(library)} · ${cards.length} 项</h3><div class="grid">${cards.map(m=>`<article class="box stack">
  <div>${pill(m.id)} <b>${m.title}</b></div><p>${m.lesson}</p><div class="note"><b>${special?'拆解练习':'过关标准'}</b><br>${m.test}</div></article>`).join('')}</div>`;
 }
 
@@ -925,7 +963,9 @@ function handleClick(a,k,el){
    $('#picker').innerHTML=modulePicker();return;
   case 'grade':draft.grade=k;$('#grades').innerHTML=gradeButtons();return;
   case 'phrase':$('#next').value=[$('#next').value,k].filter(Boolean).join('，');return;
-  case 'generate':$('#comment').value=commentFor({...draft,customTopic:value('topic')});return;
+  case 'generate':
+   if(!isPrivate(getClass(draft.classId)))$('#comment').value=commentFor({...draft,customTopic:value('topic')});
+   return;
   case 'library':library=k;return render();
   case 'report':return report(k);
   case 'copyReport':return copyText(feedback(k).text);
@@ -956,8 +996,8 @@ function handleSubmit(form){
   case 'renew':renew(id,+value('more'));go(0);return showHistory(id);
   case 'lesson':{
    const classId=draft.classId;
-   if(saveLesson({date:value('date'),hours:+value('hours'),customTopic:value('topic'),nextNote:value('next'),parentComment:value('comment')})){
-    filter='全部';go(0);toast('已保存！',classId);
+   if(saveLesson({date:value('date'),hours:+value('hours'),customTopic:value('topic'),nextNote:value('next'),parentComment:$('#comment')?.value.trim()||''})){
+    filter='全部';go(0);toast('已保存本节记录',classId);
    }return;
   }
  }
@@ -973,6 +1013,7 @@ document.addEventListener('input',({target:t})=>{
  if(t.id==='hours')updateHours();
 });
 document.addEventListener('change',({target:t})=>safely(async()=>{
+ if(t.id==='type')profileHints(t.value);
  if(t.id==='archived'){showArchived=t.checked;render()}
  if(t.id==='classPick')go(1,t.value);
  if(t.id==='month'&&t.value){month=t.value;render()}
